@@ -1,0 +1,4151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Fitness">
+    <meta name="theme-color" content="#0a0b0e">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <title>GTA 6 Fitness & HUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ======================================================================
+           AUTONOMOUS PURE CSS — GTA 6 SMARTPHONE & HUD THEME
+           ====================================================================== */
+        :root {
+            --bg-page: #07070a;
+            --bg-phone: #111116;
+            --bg-card: #17171d;
+            --bg-card-hover: #1e1e26;
+            --bg-inset: #0c0c10;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --text-main: #f4f4f8;
+            --text-muted: #9a9aa8;
+            --text-dim: #686878;
+            --pink: #f4a4c0;
+            --teal: #5eead4;
+            --purple: #a78bfa;
+            --red: #ef4444;
+            --amber: #f59e0b;
+            --green: #6ee7b7;
+            --font: 'Onest', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-page);
+            color: var(--text-main);
+            font-family: var(--font);
+            font-size: 14px;
+            line-height: 1.4;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image:
+                radial-gradient(circle at 18% 15%, rgba(244, 114, 182, 0.08), transparent 40%),
+                radial-gradient(circle at 82% 85%, rgba(45, 212, 191, 0.08), transparent 40%);
+        }
+
+        button, input, select {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+        @media (max-width: 520px), (display-mode: standalone) {
+            body {
+                background: var(--bg-phone);
+                align-items: stretch;
+                justify-content: stretch;
+            }
+
+            .phone-shell {
+                width: 100vw;
+                max-width: 100vw;
+                height: 100vh;
+                height: 100dvh;
+                border-radius: 0;
+                border: none;
+                box-shadow: none;
+            }
+
+            .phone-header {
+                padding-top: calc(14px + env(safe-area-inset-top));
+            }
+
+            .phone-nav {
+                padding-bottom: calc(12px + env(safe-area-inset-bottom));
+            }
+
+            .bottom-sheet {
+                padding-bottom: calc(24px + env(safe-area-inset-bottom));
+            }
+
+            .hud-tl {
+                top: calc(14px + env(safe-area-inset-top));
+            }
+
+            .hud-br-wrap {
+                bottom: calc(20px + env(safe-area-inset-bottom));
+            }
+        }
+
+        /* Header */
+        .phone-header {
+            padding: 16px 20px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            background: rgba(17, 17, 22, 0.96);
+            flex-shrink: 0;
+        }
+
+        .user-block {
+            min-width: 0;
+        }
+
+        .user-name-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-name {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #fff;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 170px;
+        }
+
+        .user-name:hover {
+            color: var(--teal);
+        }
+
+        .sync-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
+            flex-shrink: 0;
+        }
+
+        .sync-dot.saving {
+            background: var(--amber);
+            box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+        }
+
+        .user-condition {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--green);
+            margin-top: 2px;
+        }
+
+        .user-condition.peak { color: var(--teal); }
+        .user-condition.overload { color: var(--red); }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: var(--bg-card-hover);
+            color: #fff;
+            border-color: var(--border-strong);
+        }
+
+        .icon-btn.muted {
+            color: var(--text-dim);
+            opacity: 0.65;
+        }
+
+        .app-icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s;
+            box-shadow: 0 0 14px rgba(109, 40, 217, 0.45);
+        }
+
+        .app-icon-btn:hover {
+            transform: scale(1.06);
+        }
+
+        /* Scrollable Tab Content */
+        .tab-view {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 14px 18px 20px;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .tab-view.active {
+            display: flex;
+        }
+
+        .tab-view::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .tab-view::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 99px;
+        }
+
+        /* Bottom Navigation */
+        .phone-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 8px 12px 12px;
+            background: #0e0e13;
+            border-top: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 6px 4px;
+            border-radius: 12px;
+            color: var(--text-dim);
+            font-size: 11px;
+            font-weight: 600;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .nav-btn.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        /* ======================================================================
+           CARDS & FITNESS UI
+           ====================================================================== */
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-dim);
+            margin-bottom: -4px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 14px 16px;
+        }
+
+        .stat-card {
+            width: 100%;
+            background: #131318;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            text-align: left;
+            transition: transform 0.15s, border-color 0.2s, background 0.2s;
+        }
+
+        .stat-card:hover {
+            background: #191921;
+            border-color: var(--border-strong);
+        }
+
+        .stat-card:active {
+            transform: scale(0.985);
+        }
+
+        .stat-card.selected {
+            border-color: rgba(255, 255, 255, 0.42);
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-card-top {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .stat-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .stat-title {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #fff;
+        }
+
+        .stat-title.pink { color: var(--pink); }
+        .stat-title.teal { color: var(--teal); }
+        .stat-title.purple { color: var(--purple); }
+
+        .stat-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .cap-wrap {
+            margin-top: 8px;
+            max-width: 195px;
+        }
+
+        .cap-label {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            transition: width 0.35s ease;
+        }
+
+        .stat-meta {
+            font-size: 10.5px;
+            color: var(--text-dim);
+            margin-top: 5px;
+        }
+
+        .stat-meta.warn { color: var(--amber); }
+
+        .ring-box {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .ring-progress {
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .ring-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Embedded Workout Window / Rest Box (GTA 6 Phone Style) */
+        .inset-window {
+            width: 100%;
+            border-radius: 11px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .inset-window.open-teal {
+            background: rgba(45, 212, 191, 0.09);
+            border: 1px solid rgba(94, 234, 212, 0.14);
+        }
+
+        .inset-window.open-pink {
+            background: rgba(244, 164, 192, 0.08);
+            border: 1px solid rgba(244, 164, 192, 0.14);
+        }
+
+        .inset-window.open-purple {
+            background: rgba(167, 139, 250, 0.09);
+            border: 1px solid rgba(167, 139, 250, 0.16);
+        }
+
+        .inset-window.done-rest {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .inset-window-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: #d7f7f0;
+        }
+
+        .inset-window.open-pink .inset-window-head {
+            color: #fce1ea;
+        }
+
+        .inset-window.open-purple .inset-window-head {
+            color: #ede6ff;
+        }
+
+        .rest-text {
+            font-size: 12px;
+            line-height: 1.35;
+            color: #d4d4de;
+        }
+
+        /* Home Screen: Тело и рацион (GTA 6 Phone Style) */
+        .body-overview-card {
+            width: 100%;
+            background: #0c0c10;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 13px 15px;
+            text-align: left;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .body-overview-card:hover {
+            background: #14141b;
+            border-color: var(--border-strong);
+        }
+
+        .body-overview-card.balance-highlight {
+            border: 1.5px solid rgba(255, 255, 255, 0.72);
+            background: #101015;
+        }
+
+        .overview-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 3px;
+        }
+
+        .overview-line {
+            font-size: 12.5px;
+            color: #d2d2dc;
+            line-height: 1.45;
+        }
+
+        /* GTA 6 Circular Food Stat Badges */
+        .food-badges {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .food-badge {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 15, 22, 0.9);
+            border: 1.5px solid;
+            font-size: 8.5px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .food-badge.fb-protein { border-color: var(--pink); color: var(--pink); }
+        .food-badge.fb-energy { border-color: var(--teal); color: var(--teal); }
+        .food-badge.fb-focus { border-color: var(--purple); color: var(--purple); }
+
+        /* Authentic GTA VI Multi-Segment Stat Bars (Permanent Level Length + Daily Buff Extension) */
+        .gta-bars-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            width: 100%;
+        }
+
+        .gta-bar-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .gta-bar-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            padding-left: 26px;
+        }
+
+        .gta-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .gta-bar-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(14, 14, 20, 0.92);
+            border: 1.5px solid;
+            flex-shrink: 0;
+        }
+
+        .gta-bar-rail {
+            flex: 1;
+            height: 8px;
+            border-radius: 2px;
+            background: rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: stretch;
+            gap: 2px;
+            overflow: hidden;
+        }
+
+        .gta-bar-rail.hud-transparent {
+            background: transparent;
+            height: 7px;
+        }
+
+        .gta-bar-seg {
+            height: 100%;
+            border-radius: 1.5px;
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+        }
+
+        .gta-bar-seg.buff {
+            position: relative;
+            filter: brightness(1.22);
+            box-shadow: 0 0 10px currentColor;
+            animation: buffPulse 1.8s ease-in-out infinite;
+        }
+
+        .gta-bar-seg.debuff {
+            background: var(--red) !important;
+            opacity: 0.78;
+        }
+
+        @keyframes buffPulse {
+            0%, 100% { opacity: 0.92; }
+            50% { opacity: 1; filter: brightness(1.38); }
+        }
+
+        /* History Stock-Style Stat Impact Tags */
+        .hist-impacts {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .hist-impact-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 7px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 10.5px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .hist-impact-tag.up {
+            color: #e4f8ee;
+            border-color: rgba(74, 222, 128, 0.22);
+            background: rgba(74, 222, 128, 0.08);
+        }
+
+        .hist-impact-tag.down {
+            color: #fee2e2;
+            border-color: rgba(239, 68, 68, 0.25);
+            background: rgba(239, 68, 68, 0.09);
+        }
+
+        /* Standalone GTA VI HUD Widget Screen */
+        .widget-screen {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 7, 10, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 90;
+        }
+
+        .widget-screen.open {
+            display: flex;
+        }
+
+        .widget-card {
+            width: 340px;
+            max-width: 100%;
+            background: #121218;
+            border: 1px solid var(--border-strong);
+            border-radius: 24px;
+            padding: 18px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .healthy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-auto-rows: 1fr;
+            gap: 8px;
+        }
+
+        .healthy-btn {
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 9px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 6px;
+            text-align: left;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .healthy-btn:hover {
+            background: rgba(94, 234, 212, 0.08);
+            border-color: rgba(94, 234, 212, 0.35);
+        }
+
+        .healthy-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .healthy-name {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .healthy-sub {
+            font-size: 10px;
+            color: var(--text-dim);
+        }
+
+        /* GTA 6 Reference Tip Box */
+        .gta-tip-box {
+            background: rgba(18, 20, 24, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #f1f1f5;
+            letter-spacing: -0.005em;
+        }
+
+        .inline-gta-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: -4px;
+            margin: 0 2px;
+        }
+
+        /* Workout Window */
+        .window-card {
+            background: #14141b;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 12px 15px;
+        }
+
+        .window-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .window-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #e4e4ec;
+        }
+
+        .window-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .window-sub {
+            font-size: 10.5px;
+            color: var(--text-dim);
+            margin-top: 6px;
+        }
+
+        /* ======================================================================
+           BODY & NUTRITION UI
+           ====================================================================== */
+        .row-between {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .badge-pink { background: rgba(244, 114, 182, 0.16); color: var(--pink); }
+        .badge-green { background: rgba(74, 222, 128, 0.16); color: var(--green); }
+        .badge-red { background: rgba(239, 68, 68, 0.16); color: var(--red); }
+
+        .btn-primary {
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--pink);
+            color: #09090d;
+            transition: opacity 0.2s, transform 0.15s;
+            flex-shrink: 0;
+        }
+
+        .btn-primary:hover { opacity: 0.9; }
+        .btn-primary:active { transform: scale(0.97); }
+        .btn-primary.done {
+            background: rgba(74, 222, 128, 0.16);
+            color: var(--green);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            cursor: default;
+        }
+
+        .btn-clean {
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(74, 222, 128, 0.12);
+            color: var(--green);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+        }
+
+        .btn-clean.active {
+            background: var(--green);
+            color: #09090d;
+        }
+
+        .inset-box {
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .buffer-row {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .buffer-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+        }
+
+        .junk-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-auto-rows: 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .junk-item-btn {
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 62px;
+            box-sizing: border-box;
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .junk-item-btn:hover {
+            background: rgba(239, 68, 68, 0.08);
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+
+        .junk-emoji {
+            flex-shrink: 0;
+            width: 28px;
+            text-align: center;
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .junk-text {
+            min-width: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .junk-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #ececf4;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .junk-sub {
+            font-size: 10px;
+            color: var(--text-dim);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* BMI & Macros Form */
+        .form-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .field {
+            min-width: 0;
+        }
+
+        .field label {
+            display: block;
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .input-dark {
+            width: 100%;
+            background: var(--bg-inset);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 12.5px;
+            color: #fff;
+            outline: none;
+        }
+
+        .input-dark:focus {
+            border-color: var(--teal);
+        }
+
+        .macro-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .macro-pill {
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 8px 6px;
+            text-align: center;
+        }
+
+        .macro-val {
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .macro-lbl {
+            font-size: 9.5px;
+            color: var(--text-dim);
+            margin-top: 2px;
+        }
+
+        /* Collapsible Diary */
+        .spoiler-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .spoiler-body {
+            display: none;
+            margin-top: 12px;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .spoiler-body.open {
+            display: flex;
+        }
+
+        /* ======================================================================
+           ANALYTICS UI
+           ====================================================================== */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .kpi-card {
+            min-width: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 12px;
+        }
+
+        .kpi-val {
+            font-size: 19px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .kpi-lbl {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .cal-cell {
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 6px 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .cal-cell.today {
+            border-color: var(--teal);
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .cal-dots {
+            display: flex;
+            gap: 2px;
+            height: 5px;
+        }
+
+        .cal-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+        }
+
+        .seg-tabs {
+            display: flex;
+            gap: 6px;
+        }
+
+        .seg-btn {
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            background: var(--bg-inset);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .seg-btn.active {
+            background: #fff;
+            color: #09090d;
+            border-color: #fff;
+        }
+
+        .chart-box {
+            width: 100%;
+            height: 145px;
+            margin-top: 10px;
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-top: 10px;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 9px 11px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .hist-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .hist-sub {
+            font-size: 10.5px;
+            color: var(--text-dim);
+        }
+
+        .hist-delta {
+            font-size: 11px;
+            font-weight: 700;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        /* ======================================================================
+           BOTTOM SHEET & MODAL
+           ====================================================================== */
+        .backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s;
+            z-index: 40;
+        }
+
+        .backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .bottom-sheet {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            max-height: 86%;
+            overflow-y: auto;
+            background: #16161d;
+            border-top: 1px solid var(--border-strong);
+            border-radius: 24px 24px 0 0;
+            padding: 18px 20px 24px;
+            transform: translateY(105%);
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 50;
+        }
+
+        .bottom-sheet.open {
+            transform: translateY(0);
+        }
+
+        .sheet-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .sheet-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .sheet-sub {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .close-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover { color: #fff; }
+
+        .action-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .action-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .choice-btn {
+            min-width: 0;
+            background: #20202b;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 11px 8px;
+            text-align: center;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .choice-btn:hover {
+            background: #282836;
+            border-color: var(--border-strong);
+        }
+
+        .choice-btn.highlight-pink {
+            background: rgba(244, 114, 182, 0.14);
+            border-color: rgba(244, 114, 182, 0.45);
+        }
+
+        .choice-btn.highlight-teal {
+            background: rgba(45, 212, 191, 0.14);
+            border-color: rgba(45, 212, 191, 0.45);
+        }
+
+        .choice-btn.highlight-purple {
+            background: rgba(167, 139, 250, 0.16);
+            border-color: rgba(167, 139, 250, 0.45);
+        }
+
+        /* Neon Range Slider for Junk Food / Drinks */
+        .portion-box {
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .portion-kcal {
+            font-size: 26px;
+            font-weight: 800;
+            color: #fff;
+            text-align: center;
+        }
+
+        .portion-meta {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 2px;
+        }
+
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .neon-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            flex: 1;
+            height: 6px;
+            border-radius: 99px;
+            background: #272734;
+            outline: none;
+        }
+
+        .neon-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--pink);
+            border: 2px solid #fff;
+            box-shadow: 0 0 12px rgba(244, 114, 182, 0.75);
+            cursor: pointer;
+        }
+
+        .neon-slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--pink);
+            border: 2px solid #fff;
+            box-shadow: 0 0 12px rgba(244, 114, 182, 0.75);
+            cursor: pointer;
+        }
+
+        .manual-amt-wrap {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #16161f;
+            border: 1px solid var(--border-strong);
+            border-radius: 11px;
+            padding: 6px 10px;
+            flex-shrink: 0;
+        }
+
+        .manual-amt-input {
+            width: 58px;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: right;
+            outline: none;
+        }
+
+        .manual-amt-unit {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .preview-box {
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 11.5px;
+            margin-bottom: 14px;
+            border: 1px solid;
+        }
+
+        .preview-box.safe {
+            background: rgba(74, 222, 128, 0.1);
+            border-color: rgba(74, 222, 128, 0.35);
+            color: #bbf7d0;
+        }
+
+        .preview-box.danger {
+            background: rgba(239, 68, 68, 0.12);
+            border-color: rgba(239, 68, 68, 0.4);
+            color: #fecaca;
+        }
+
+        .btn-full {
+            width: 100%;
+            padding: 12px;
+            border-radius: 13px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .btn-red { background: var(--red); color: #fff; }
+        .btn-white { background: #fff; color: #09090d; }
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        /* Toast */
+        .toast {
+            position: absolute;
+            bottom: 72px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: rgba(20, 20, 28, 0.96);
+            border: 1px solid var(--border-strong);
+            color: #fff;
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.35;
+            text-align: center;
+            width: max-content;
+            max-width: 88%;
+            white-space: normal;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s, transform 0.22s;
+            z-index: 60;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ======================================================================
+           GTA 6 IN-GAME HUD OVERLAYS (FIXED, POINTER-EVENTS: NONE)
+           ====================================================================== */
+        .hud-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Top-Left GTA VI 3-Bar Stack */
+        .hud-tl {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 196px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: rgba(10, 10, 14, 0.62);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .hud-tl.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Center-Right GTA VI Stacked Buff Feed */
+        .hud-cr {
+            position: fixed;
+            top: 44%;
+            right: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 7px;
+            opacity: 0;
+            transform: translateX(22px);
+            transition: opacity 0.28s, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hud-cr.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .hud-cr-line {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 4px 10px 4px 12px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, rgba(12, 12, 18, 0.15) 0%, rgba(12, 12, 18, 0.72) 100%);
+        }
+
+        .hud-cr-text {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: -0.01em;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Bottom-Right GTA 6 Frosted Notification Pill */
+        .hud-br-wrap {
+            position: fixed;
+            bottom: 24px;
+            right: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hud-br-wrap.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hud-dpad {
+            opacity: 0.9;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+        }
+
+        .hud-br {
+            min-width: 235px;
+            max-width: min(350px, 86vw);
+            background: rgba(42, 45, 50, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            padding: 12px 18px 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .hud-br-visual {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .hud-br-text {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .hud-br-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+        }
+
+        .hud-br-delta {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: #e4e4ec;
+            margin-top: 2px;
+            line-height: 1.3;
+        }
+
+        .hud-br-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         GTA 6 IN-GAME HUD OVERLAYS
+         ====================================================================== -->
+    <div class="hud-overlay" aria-hidden="true">
+        <div id="hud-tl" class="hud-tl"></div>
+
+        <div id="hud-cr" class="hud-cr"></div>
+
+        <div id="hud-br-wrap" class="hud-br-wrap">
+            <svg id="hud-dpad" class="hud-dpad" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M10 3h4v5l-2 2-2-2V3z" fill="#ffffff" stroke="#111" stroke-width="1"/>
+                <path d="M10 21h4v-5l-2-2-2 2v5z" fill="#777" stroke="#111" stroke-width="1"/>
+                <path d="M3 10v4h5l2-2-2-2H3z" fill="#777" stroke="#111" stroke-width="1"/>
+                <path d="M21 10v4h-5l-2-2 2-2h5z" fill="#777" stroke="#111" stroke-width="1"/>
+            </svg>
+            <div id="hud-br" class="hud-br">
+                <div class="hud-br-visual">
+                    <!-- Stat Ring Mode -->
+                    <div id="hud-br-ring-wrap" style="position:relative; width:48px; height:48px; display:flex; align-items:center; justify-content:center;">
+                        <svg width="48" height="48" viewBox="0 0 48 48">
+                            <circle cx="24" cy="24" r="19" fill="rgba(18,18,24,0.65)" stroke="rgba(255,255,255,0.22)" stroke-width="4.2" />
+                            <circle id="hud-br-circle" class="ring-progress" cx="24" cy="24" r="19" fill="none" stroke="#f4a4c0" stroke-width="4.2" stroke-dasharray="119.38" stroke-dashoffset="119.38" />
+                            <circle id="hud-br-delta-arc" class="ring-progress" cx="24" cy="24" r="19" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-dasharray="0 119.38" stroke-dashoffset="0" />
+                            <rect x="22.8" y="2.6" width="2.4" height="5.2" rx="1" fill="#ffffff" stroke="#18181f" stroke-width="0.6" />
+                        </svg>
+                        <div id="hud-br-icon" class="ring-icon"></div>
+                    </div>
+                    <!-- Fitness App Icon Mode -->
+                    <div id="hud-br-app-icon" style="display:none;"></div>
+                </div>
+                <div class="hud-br-text">
+                    <div id="hud-br-title" class="hud-br-title">Силовая тренировка</div>
+                    <div id="hud-br-delta" class="hud-br-delta">+3.3%</div>
+                    <div id="hud-br-sub" class="hud-br-sub"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         SMARTPHONE APPLICATION
+         ====================================================================== -->
+    <main class="phone-shell">
+        <!-- Header -->
+        <header class="phone-header">
+            <div class="user-block">
+                <div class="user-name-row">
+                    <span id="user-name" class="user-name" onclick="window.app.openNameSheet()" title="Нажмите, чтобы изменить имя">Alexander</span>
+                    <span id="sync-dot" class="sync-dot" title="Облако синхронизировано"></span>
+                </div>
+                <div id="user-condition" class="user-condition">В норме</div>
+            </div>
+
+            <div class="header-actions">
+                <button id="btn-sound" class="icon-btn" onclick="window.app.toggleSound()" title="Звук HUD">
+                    <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <svg id="icon-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+                <button class="icon-btn" onclick="window.app.openRulesSheet()" title="Правила, Нормы и Симулятор дней">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </button>
+                <button id="header-app-icon" class="app-icon-btn" onclick="window.app.openRulesSheet()" title="Fitness — Справка GTA VI"></button>
+            </div>
+        </header>
+
+        <!-- =========================================================
+             TAB 1: FITNESS (GTA 6 PHONE LAYOUT)
+             ========================================================= -->
+        <section id="view-fitness" class="tab-view active">
+            <div class="section-label">Фитнес</div>
+
+            <!-- Силовая тренировка -->
+            <button type="button" id="card-strength" class="stat-card selected" onclick="window.app.openLogSheet('strength')">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <div class="stat-title pink">Силовая тренировка</div>
+                        <div id="sub-strength" class="stat-sub">Уровень 1/4</div>
+                        <div id="meta-strength" class="stat-meta">Сегодня</div>
+                    </div>
+                    <div class="ring-box">
+                        <svg width="60" height="60" viewBox="0 0 60 60">
+                            <circle cx="30" cy="30" r="24" fill="rgba(255,255,255,0.03)" stroke="#262632" stroke-width="4.5" />
+                            <circle id="ring-strength" class="ring-progress" cx="30" cy="30" r="24" fill="none" stroke="#f4a4c0" stroke-width="4.5" stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+                            <rect x="28.8" y="3.5" width="2.4" height="5.5" rx="1" fill="#ffffff" />
+                        </svg>
+                        <svg class="ring-icon" width="18" height="18" viewBox="0 0 24 24" fill="#f4a4c0">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div id="inset-strength"></div>
+            </button>
+
+            <!-- Кардиотренировка -->
+            <button type="button" id="card-cardio" class="stat-card" onclick="window.app.openLogSheet('cardio')">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <div class="stat-title teal">Кардиотренировка</div>
+                        <div id="sub-cardio" class="stat-sub">Уровень 1/4</div>
+                        <div id="meta-cardio" class="stat-meta">Сегодня</div>
+                    </div>
+                    <div class="ring-box">
+                        <svg width="60" height="60" viewBox="0 0 60 60">
+                            <circle cx="30" cy="30" r="24" fill="rgba(255,255,255,0.03)" stroke="#262632" stroke-width="4.5" />
+                            <circle id="ring-cardio" class="ring-progress" cx="30" cy="30" r="24" fill="none" stroke="#5eead4" stroke-width="4.5" stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+                            <rect x="28.8" y="3.5" width="2.4" height="5.5" rx="1" fill="#ffffff" />
+                        </svg>
+                        <svg class="ring-icon" width="18" height="18" viewBox="0 0 24 24" fill="#5eead4">
+                            <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div id="inset-cardio"></div>
+            </button>
+
+            <!-- Концентрация -->
+            <button type="button" id="card-focus" class="stat-card" onclick="window.app.openLogSheet('focus')">
+                <div class="stat-card-top">
+                    <div class="stat-info">
+                        <div class="stat-title purple">Концентрация</div>
+                        <div id="sub-focus" class="stat-sub">Уровень 1/4</div>
+                        <div id="meta-focus" class="stat-meta">Сегодня</div>
+                    </div>
+                    <div class="ring-box">
+                        <svg width="60" height="60" viewBox="0 0 60 60">
+                            <circle cx="30" cy="30" r="24" fill="rgba(255,255,255,0.03)" stroke="#262632" stroke-width="4.5" />
+                            <circle id="ring-focus" class="ring-progress" cx="30" cy="30" r="24" fill="none" stroke="#a78bfa" stroke-width="4.5" stroke-dasharray="150.8" stroke-dashoffset="150.8" />
+                            <rect x="28.8" y="3.5" width="2.4" height="5.5" rx="1" fill="#ffffff" />
+                        </svg>
+                        <svg class="ring-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"></path>
+                            <circle cx="12" cy="12" r="2.5" fill="#a78bfa"></circle>
+                        </svg>
+                    </div>
+                </div>
+                <div id="inset-focus"></div>
+            </button>
+
+            <!-- Тело и рацион (directly on Home screen like in GTA 6) -->
+            <div class="section-label" style="margin-top:4px;">Тело и рацион</div>
+
+            <button type="button" class="body-overview-card" onclick="window.app.switchTab('body')">
+                <div id="physique-title" class="overview-title">Среднее телосложение</div>
+                <div id="physique-muscle" class="overview-line">Мышечная масса — Низкая</div>
+                <div id="physique-fat" class="overview-line">Жировая масса — Средняя</div>
+            </button>
+
+            <button type="button" class="body-overview-card balance-highlight" onclick="window.app.switchTab('body')">
+                <div class="row-between">
+                    <div>
+                        <div id="balance-title" class="overview-title">Баланс калорий</div>
+                        <div id="balance-sub" class="overview-line">Вы сохраните свой вес</div>
+                    </div>
+                    <div id="balance-kcal" style="font-size:12px; font-weight:700; color:var(--text-muted); white-space:nowrap;">2400 ккал</div>
+                </div>
+            </button>
+        </section>
+
+        <!-- =========================================================
+             TAB 2: BODY & NUTRITION
+             ========================================================= -->
+        <section id="view-body" class="tab-view">
+            <div class="section-label">Body &amp; Nutrition</div>
+
+            <!-- 0. GTA VI Live Stat Bars (Level Extensions + Daily Buffs) -->
+            <div class="card">
+                <div class="row-between" style="margin-bottom:10px;">
+                    <div style="font-size:14px; font-weight:700; color:#fff;">Показатели (HUD)</div>
+                    <button type="button" class="seg-btn" onclick="window.app.toggleWidgetMode(true)">Виджет</button>
+                </div>
+                <div id="body-hud-bars" class="gta-bars-stack"></div>
+            </div>
+
+            <!-- 1. Minoxidil -->
+            <div class="card row-between">
+                <div>
+                    <div style="display:flex; align-items:center; gap:6px; font-weight:600; color:#fff;">
+                        <span>Миноксидил</span>
+                        <span class="badge badge-pink">+1% Health</span>
+                    </div>
+                    <div id="minox-sub" style="font-size:11px; color:var(--text-muted); margin-top:3px;">1 раз в день • Серия: 0 дн.</div>
+                </div>
+                <button id="btn-minox" class="btn-primary" onclick="window.app.logMinoxidil()">Отметить</button>
+            </div>
+
+            <!-- 1.5. Reels / Shorts Tracker -->
+            <div class="card" style="border-color: rgba(167, 139, 250, 0.22);">
+                <div class="row-between" style="margin-bottom:10px;">
+                    <div>
+                        <div style="font-size:14px; font-weight:700; color:#fff;">Рилсы / Shorts</div>
+                        <div style="font-size:11px; color:var(--text-muted);">Контроль экранного времени</div>
+                    </div>
+                    <span id="reels-today-min" style="font-size:12.5px; font-weight:700; color:#fff;">0 мин</span>
+                </div>
+                <div class="action-grid-3" style="margin-bottom:8px;">
+                    <button type="button" class="choice-btn" style="padding:8px 6px; font-size:12px; font-weight:600;" onclick="window.app.logReels(5)">+5 мин</button>
+                    <button type="button" class="choice-btn" style="padding:8px 6px; font-size:12px; font-weight:600;" onclick="window.app.logReels(10)">+10 мин</button>
+                    <button type="button" class="choice-btn" style="padding:8px 6px; font-size:12px; font-weight:600;" onclick="window.app.logReels(15)">+15 мин</button>
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <input id="inp-reels-min" type="number" min="1" placeholder="Минуты вручную" class="input-dark">
+                    <button type="button" class="btn-ghost" style="padding:0 14px; border-radius:10px; font-size:12px; font-weight:600; flex-shrink:0;" onclick="window.app.logReels(document.getElementById('inp-reels-min').value)">Добавить</button>
+                </div>
+            </div>
+
+            <!-- 2. Mandatory Junk Food & Alcohol Tracker -->
+            <div class="card" style="border-color: rgba(239, 68, 68, 0.22);">
+                <div class="row-between" style="margin-bottom:10px;">
+                    <div>
+                        <div style="font-size:14px; font-weight:700; color:#fff;">Вредная еда и Алкоголь</div>
+                        <div style="font-size:11px; color:var(--text-muted);">Нажми на продукт для выбора граммов/мл</div>
+                    </div>
+                    <button id="btn-clean-day" class="btn-clean" onclick="window.app.markCleanDay()">Чистый день ✓</button>
+                </div>
+
+                <div class="inset-box" style="padding: 9px 12px;">
+                    <div class="row-between" style="font-size:12px;">
+                        <span style="color:var(--text-muted);">Сегодня джанка</span>
+                        <span id="junk-today-kcal" style="font-weight:700; color:#fff;">0 ккал</span>
+                    </div>
+                </div>
+
+                <div id="junk-grid" class="junk-grid"></div>
+            </div>
+
+            <!-- 3. Smart BMI & Macro Calculator -->
+            <div class="card">
+                <div class="row-between">
+                    <div>
+                        <div style="font-size:14px; font-weight:700; color:#fff;">Калькулятор ИМТ и БЖУ</div>
+                        <div id="bmi-badge" style="font-size:11px; color:var(--teal); margin-top:2px;">ИМТ: 23.1 • Норма</div>
+                    </div>
+                    <button class="seg-btn" onclick="window.app.saveBodyParams()">Сохранить вес</button>
+                </div>
+
+                <div class="form-grid-3">
+                    <div class="field">
+                        <label>Вес (кг)</label>
+                        <input id="inp-weight" type="number" step="0.1" class="input-dark" oninput="window.app.updateBodyDraft()">
+                    </div>
+                    <div class="field">
+                        <label>Рост (см)</label>
+                        <input id="inp-height" type="number" class="input-dark" oninput="window.app.updateBodyDraft()">
+                    </div>
+                    <div class="field">
+                        <label>Возраст</label>
+                        <input id="inp-age" type="number" class="input-dark" oninput="window.app.updateBodyDraft()">
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="field">
+                        <label>Пол</label>
+                        <select id="inp-sex" class="input-dark" onchange="window.app.updateBodyDraft()">
+                            <option value="m">Мужской</option>
+                            <option value="f">Женский</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Цель</label>
+                        <select id="inp-goal" class="input-dark" onchange="window.app.updateBodyDraft()">
+                            <option value="cut">Сушка</option>
+                            <option value="maintain">Поддержание</option>
+                            <option value="bulk">Набор массы</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field" style="margin-top:8px;">
+                    <label>Активность</label>
+                    <select id="inp-activity" class="input-dark" onchange="window.app.updateBodyDraft()">
+                        <option value="auto">Авто (по логам за 7 дней)</option>
+                        <option value="1.2">Сидячий (офис / диван)</option>
+                        <option value="1.375">База (1–3 треньки)</option>
+                        <option value="1.55">Плотный движ (3–4 треньки + ходьба)</option>
+                        <option value="1.725">Хардкор-гринд (спорт почти каждый день)</option>
+                    </select>
+                    <div id="auto-activity-info" style="font-size:10.5px; color:var(--teal); margin-top:5px; display:none;"></div>
+                </div>
+
+                <div class="macro-summary">
+                    <div class="macro-pill">
+                        <div id="norm-kcal" class="macro-val">2400</div>
+                        <div class="macro-lbl">Ккал</div>
+                    </div>
+                    <div class="macro-pill">
+                        <div id="norm-prot" class="macro-val" style="color:var(--pink);">150г</div>
+                        <div class="macro-lbl">Белки</div>
+                    </div>
+                    <div class="macro-pill">
+                        <div id="norm-fat" class="macro-val" style="color:var(--amber);">75г</div>
+                        <div class="macro-lbl">Жиры</div>
+                    </div>
+                    <div class="macro-pill">
+                        <div id="norm-carb" class="macro-val" style="color:var(--teal);">280г</div>
+                        <div class="macro-lbl">Углеводы</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Normal Food Diary (with GTA 6 Stat Badges) -->
+            <div class="card">
+                <button type="button" class="spoiler-btn" onclick="window.app.toggleDiary()">
+                    <span>Дневник обычной еды</span>
+                    <span id="diary-arrow">▾</span>
+                </button>
+                <div id="diary-body" class="spoiler-body">
+                    <div id="diary-totals" style="font-size:11.5px; color:var(--text-muted);">Сегодня: 0 ккал • Б 0г / Ж 0г / У 0г</div>
+
+                    <!-- Quick Healthy Presets with GTA 6 Circular Badges -->
+                    <div style="font-size:10.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.06em;">Быстрые продукты (Refuel &amp; Recharge)</div>
+                    <div id="healthy-grid" class="healthy-grid"></div>
+
+                    <div class="form-grid-2">
+                        <input id="meal-name" type="text" placeholder="Блюдо (напр. Курица с рисом)" class="input-dark" style="grid-column: span 2;">
+                        <input id="meal-kcal" type="number" placeholder="Ккал" class="input-dark">
+                        <input id="meal-prot" type="number" placeholder="Белки (г)" class="input-dark">
+                        <input id="meal-fat" type="number" placeholder="Жиры (г)" class="input-dark">
+                        <input id="meal-carb" type="number" placeholder="Углеводы (г)" class="input-dark">
+                    </div>
+                    <button class="btn-full btn-ghost" onclick="window.app.addNormalMeal()">Добавить приём пищи</button>
+                    <div id="diary-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 3: ANALYTICS
+             ========================================================= -->
+        <section id="view-analytics" class="tab-view">
+            <div class="section-label">Analytics</div>
+
+            <!-- 4 KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div id="kpi-streak" class="kpi-val">0 дн.</div>
+                    <div class="kpi-lbl">Серия активности</div>
+                </div>
+                <div class="kpi-card">
+                    <div id="kpi-clean" class="kpi-val" style="color:var(--green);">0</div>
+                    <div class="kpi-lbl">Чистых дней</div>
+                </div>
+                <div class="kpi-card">
+                    <div id="kpi-minox" class="kpi-val" style="color:var(--pink);">0</div>
+                    <div class="kpi-lbl">Дней Миноксидила</div>
+                </div>
+                <div class="kpi-card">
+                    <div id="kpi-junk7" class="kpi-val" style="color:var(--red);">0 ккал</div>
+                    <div class="kpi-lbl">Джанк за 7 дней</div>
+                </div>
+            </div>
+
+            <!-- 28-Day Calendar -->
+            <div class="card">
+                <div class="row-between">
+                    <span style="font-size:13px; font-weight:700; color:#fff;">Календарь (28 дней)</span>
+                    <span style="font-size:10px; color:var(--text-dim);">● Сила ● Кардио ● Фокус ● Джанк</span>
+                </div>
+                <div id="cal-grid" class="cal-grid"></div>
+            </div>
+
+            <!-- SVG Progress Chart -->
+            <div class="card">
+                <div class="row-between">
+                    <span style="font-size:13px; font-weight:700; color:#fff;">Динамика</span>
+                    <div class="seg-tabs">
+                        <button id="chart-btn-stats" class="seg-btn active" onclick="window.app.setChartMode('stats')">Навыки</button>
+                        <button id="chart-btn-weight" class="seg-btn" onclick="window.app.setChartMode('weight')">Вес</button>
+                    </div>
+                </div>
+                <div id="chart-box" class="chart-box"></div>
+            </div>
+
+            <!-- Junk Breakdown -->
+            <div class="card">
+                <div class="row-between" style="margin-bottom:10px;">
+                    <span style="font-size:13px; font-weight:700; color:#fff;">Вредная еда по категориям</span>
+                    <div class="seg-tabs">
+                        <button id="jr-7" class="seg-btn active" onclick="window.app.setJunkRange(7)">7д</button>
+                        <button id="jr-30" class="seg-btn" onclick="window.app.setJunkRange(30)">30д</button>
+                    </div>
+                </div>
+                <div id="junk-bars" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+
+            <!-- Filterable History & JSON Backup -->
+            <div class="card">
+                <div class="row-between">
+                    <span style="font-size:13px; font-weight:700; color:#fff;">История</span>
+                    <div class="seg-tabs">
+                        <button id="hf-all" class="seg-btn active" onclick="window.app.setHistoryFilter('all')">Все</button>
+                        <button id="hf-workout" class="seg-btn" onclick="window.app.setHistoryFilter('workout')">Трен</button>
+                        <button id="hf-junk" class="seg-btn" onclick="window.app.setHistoryFilter('junk')">Джанк</button>
+                    </div>
+                </div>
+                <div id="history-list" class="history-list"></div>
+
+                <div class="form-grid-2" style="margin-top:12px;">
+                    <button class="btn-full btn-ghost" style="padding:9px; font-size:11.5px;" onclick="window.app.exportJson()">Экспорт JSON</button>
+                    <label class="btn-full btn-ghost" style="padding:9px; font-size:11.5px; cursor:pointer;">
+                        Импорт JSON
+                        <input type="file" accept=".json" style="display:none;" onchange="window.app.importJson(event)">
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Navigation -->
+        <nav class="phone-nav">
+            <button id="nav-fitness" class="nav-btn active" onclick="window.app.switchTab('fitness')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                    <path d="M6 8H5a4 4 0 0 0 0 8h1"></path>
+                    <line x1="6" y1="12" x2="18" y2="12"></line>
+                </svg>
+                <span>Fitness</span>
+            </button>
+            <button id="nav-body" class="nav-btn" onclick="window.app.switchTab('body')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <span>Body</span>
+            </button>
+            <button id="nav-analytics" class="nav-btn" onclick="window.app.switchTab('analytics')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span>Analytics</span>
+            </button>
+        </nav>
+
+        <!-- Bottom Sheet Backdrop & Container -->
+        <div id="sheet-backdrop" class="backdrop" onclick="window.app.closeBottomSheet()"></div>
+        <div id="bottom-sheet" class="bottom-sheet">
+            <div id="sheet-content"></div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+    </main>
+
+    <!-- Standalone GTA VI HUD Widget View -->
+    <div id="widget-screen" class="widget-screen">
+        <div class="widget-card">
+            <div class="row-between">
+                <div style="display:flex; align-items:center; gap:9px;">
+                    <div id="widget-app-icon"></div>
+                    <div>
+                        <div id="widget-user-name" style="font-size:14.5px; font-weight:700; color:#fff;">Alexander</div>
+                        <div id="widget-condition" style="font-size:11px; color:var(--green);">В норме</div>
+                    </div>
+                </div>
+                <button type="button" class="seg-btn" onclick="window.app.toggleWidgetMode(false)">В приложение</button>
+            </div>
+
+            <div id="widget-hud-bars" class="gta-bars-stack"></div>
+
+            <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px;">
+                <button type="button" class="choice-btn" style="padding:8px 4px; font-size:11px;" onclick="window.app.addHealthyPreset(5)">☕ Кофе</button>
+                <button type="button" class="choice-btn" style="padding:8px 4px; font-size:11px;" onclick="window.app.addHealthyPreset(0)">🍫 Протеин</button>
+                <button type="button" class="choice-btn" style="padding:8px 4px; font-size:11px;" onclick="window.app.addHealthyPreset(4)">🫐 Смузи</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         APPLICATION LOGIC + OPTIONAL CLOUD SYNC & PWA PERSISTENCE
+         ====================================================================== -->
+    <script type="module">
+        /* ======================================================================
+           CONSTANTS & GAMEPLAY RULES
+           ====================================================================== */
+        const DAILY_CAP = 100 / 30; // 3.3333...% max per day
+        const RING_C = 2 * Math.PI * 24;
+        const HUD_RING_C = 2 * Math.PI * 19;
+        const DAILY_JUNK_SAFE = 600;
+        const DAILY_JUNK_HEAVY = 1200;
+        const WEEKLY_JUNK_SAFE = 2000;
+        const WEEKLY_JUNK_STEP = 700;
+        const DAILY_ALC_SAFE = 25;
+
+        // Authentic GTA 6 Fitness App Icon (3 neon horizontal bars inside violet-blue circle)
+        function getFitnessAppIconSvg(size = 46) {
+            const uid = 'ficon_' + size + '_' + Math.floor(Math.random() * 10000);
+            return `
+                <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none">
+                    <defs>
+                        <radialGradient id="${uid}_bg" cx="35%" cy="25%" r="75%">
+                            <stop offset="0%" stop-color="#3b27a8"/>
+                            <stop offset="55%" stop-color="#27147c"/>
+                            <stop offset="100%" stop-color="#170a4a"/>
+                        </radialGradient>
+                        <linearGradient id="${uid}_pink" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#8b295e"/>
+                            <stop offset="100%" stop-color="#f98cc2"/>
+                        </linearGradient>
+                        <linearGradient id="${uid}_cyan" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#0d6e7a"/>
+                            <stop offset="100%" stop-color="#38f8f0"/>
+                        </linearGradient>
+                        <linearGradient id="${uid}_purp" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#4e309e"/>
+                            <stop offset="100%" stop-color="#b59aff"/>
+                        </linearGradient>
+                        <clipPath id="${uid}_clip">
+                            <circle cx="32" cy="32" r="30"/>
+                        </clipPath>
+                    </defs>
+                    <circle cx="32" cy="32" r="30" fill="url(#${uid}_bg)" stroke="rgba(167,139,250,0.35)" stroke-width="1.5"/>
+                    <g clip-path="url(#${uid}_clip)">
+                        <rect x="-4" y="13" width="44" height="10" rx="5" fill="url(#${uid}_pink)"/>
+                        <circle cx="35" cy="18" r="4.2" fill="#ffc4e1"/>
+                        <rect x="-4" y="27" width="56" height="10" rx="5" fill="url(#${uid}_cyan)"/>
+                        <circle cx="47" cy="32" r="4.2" fill="#b8fffc"/>
+                        <rect x="-4" y="41" width="48" height="10" rx="5" fill="url(#${uid}_purp)"/>
+                        <circle cx="39" cy="46" r="4.2" fill="#dfd4ff"/>
+                    </g>
+                </svg>
+            `;
+        }
+
+        const LEVEL_NORMS = {
+            strength: { pushups: { 1: 100, 2: 150, 3: 200, 4: 250 } },
+            cardio: {
+                run: { 1: 3, 2: 5, 3: 7, 4: 10 },
+                swim: { 1: 500, 2: 1000, 3: 1500, 4: 2000 },
+                cardio: { 1: 25, 2: 40, 3: 55, 4: 75 }
+            },
+            focus: {
+                study: { 1: 45, 2: 60, 3: 90, 4: 120 },
+                meditation: { 1: 15, 2: 20, 3: 30, 4: 45 }
+            }
+        };
+
+        const STAT_CFG = {
+            strength: {
+                en: 'Strength', ru: 'Силовая тренировка', color: '#f4a4c0',
+                svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="#f4a4c0"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`
+            },
+            cardio: {
+                en: 'Cardio', ru: 'Кардиотренировка', color: '#5eead4',
+                svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="#5eead4"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>`
+            },
+            focus: {
+                en: 'Focus', ru: 'Концентрация', color: '#a78bfa',
+                svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5" fill="#a78bfa"/></svg>`
+            }
+        };
+
+        // GTA 6 Gym Counter Food Presets (Refuel & Recharge — game icons only)
+        const HEALTHY_PRESETS = [
+            { name: 'Протеиновый батончик', kcal: 210, prot: 20, fat: 7, carb: 14, badges: ['protein', 'energy'] },
+            { name: 'Куриная грудка (150г)', kcal: 165, prot: 35, fat: 2, carb: 0, badges: ['protein'] },
+            { name: 'Творог 5% (180г)', kcal: 218, prot: 29, fat: 9, carb: 5, badges: ['protein'] },
+            { name: 'Яйца (3 шт)', kcal: 215, prot: 19, fat: 15, carb: 1, badges: ['protein'] },
+            { name: 'Ягодный смузи', kcal: 185, prot: 6, fat: 2, carb: 35, badges: ['energy', 'focus'] },
+            { name: 'Кофе / Матча', kcal: 15, prot: 1, fat: 0, carb: 2, badges: ['focus'] }
+        ];
+
+        function renderFoodBadges(tags) {
+            if (!tags || !tags.length) return '';
+            const map = {
+                protein: `<span class="food-badge fb-protein" title="Здоровье"><svg width="10" height="10" viewBox="0 0 24 24" fill="#f4a4c0"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>`,
+                energy: `<span class="food-badge fb-energy" title="Выносливость"><svg width="10" height="10" viewBox="0 0 24 24" fill="#5eead4"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>`,
+                focus: `<span class="food-badge fb-focus" title="Концентрация"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.4"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5" fill="#a78bfa"/></svg></span>`
+            };
+            return `<span class="food-badges">${tags.map(t => map[t] || '').join('')}</span>`;
+        }
+
+        function getMealBadges(m) {
+            if (Array.isArray(m.badges) && m.badges.length) return m.badges.filter(t => t !== 'nosugar');
+            const tags = [];
+            if ((m.prot || 0) >= 18) tags.push('protein');
+            if ((m.carb || 0) >= 30 && (m.kcal || 0) >= 150) tags.push('energy');
+            return tags;
+        }
+
+        const JUNK_ITEMS = [
+            { id: 'burger', name: 'Бургер', cat: 'Бургеры', unit: 'г', kcal100: 250, def: 220, min: 50, max: 600, step: 5, alc100: 0, icon: '🍔' },
+            { id: 'pizza', name: 'Пицца', cat: 'Пицца', unit: 'г', kcal100: 265, def: 250, min: 50, max: 800, step: 5, alc100: 0, icon: '🍕' },
+            { id: 'fries', name: 'Картошка фри', cat: 'Фастфуд', unit: 'г', kcal100: 310, def: 130, min: 40, max: 400, step: 5, alc100: 0, icon: '🍟' },
+            { id: 'cake', name: 'Торт / Выпечка', cat: 'Сладкое', unit: 'г', kcal100: 380, def: 150, min: 30, max: 500, step: 5, alc100: 0, icon: '🍰' },
+            { id: 'chips', name: 'Чипсы', cat: 'Снеки', unit: 'г', kcal100: 535, def: 100, min: 20, max: 300, step: 5, alc100: 0, icon: '🥨' },
+            { id: 'choco', name: 'Шоколад', cat: 'Сладкое', unit: 'г', kcal100: 530, def: 90, min: 15, max: 300, step: 5, alc100: 0, icon: '🍫' },
+            { id: 'soda', name: 'Газировка', cat: 'Газировка', unit: 'мл', kcal100: 42, def: 500, min: 100, max: 2000, step: 10, alc100: 0, icon: '🥤' },
+            { id: 'beer', name: 'Пиво (5%)', cat: 'Алкоголь', unit: 'мл', kcal100: 45, def: 500, min: 100, max: 2500, step: 10, alc100: 4.0, icon: '🍺' },
+            { id: 'spirits', name: 'Крепкий (40%)', cat: 'Алкоголь', unit: 'мл', kcal100: 235, def: 100, min: 20, max: 500, step: 5, alc100: 32.0, icon: '🥃' },
+            { id: 'custom', name: 'Свой вариант', cat: 'Другое', unit: 'г', kcal100: 300, def: 150, min: 10, max: 1500, step: 5, alc100: 0, icon: '➕', isCustom: true }
+        ];
+
+        /* ======================================================================
+           DATE HELPERS
+           ====================================================================== */
+        function formatYMD(d) {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function addDays(ymd, delta) {
+            const [y, m, d] = ymd.split('-').map(Number);
+            const dt = new Date(y, m - 1, d + delta);
+            return formatYMD(dt);
+        }
+
+        function diffDays(fromYmd, toYmd) {
+            const [y1, m1, d1] = fromYmd.split('-').map(Number);
+            const [y2, m2, d2] = toYmd.split('-').map(Number);
+            const t1 = Date.UTC(y1, m1 - 1, d1);
+            const t2 = Date.UTC(y2, m2 - 1, d2);
+            return Math.floor((t2 - t1) / 86400000);
+        }
+
+        function getTodayYMD() {
+            const now = new Date();
+            now.setDate(now.getDate() + (state.simDayOffset || 0));
+            return formatYMD(now);
+        }
+
+        function getTimeHM() {
+            const n = new Date();
+            return `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`;
+        }
+
+        /* ======================================================================
+           STATE MANAGEMENT & CLOUD SYNC
+           ====================================================================== */
+        function createDefaultState() {
+            const today = formatYMD(new Date());
+            return {
+                userName: 'Alexander',
+                soundEnabled: true,
+                simDayOffset: 0,
+                stats: {
+                    strength: { level: 1, progress: 0 },
+                    cardio: { level: 1, progress: 0 },
+                    focus: { level: 1, progress: 0 }
+                },
+                lastActiveDate: { strength: today, cardio: today, focus: today },
+                body: { weight: 75, height: 180, age: 22, sex: 'm', activity: 1.55, goal: 'maintain' },
+                minoxidilDates: [],
+                cleanDays: [],
+                dayLogs: {},
+                statSnapshots: [{ date: today, strength: 0, cardio: 0, focus: 0 }],
+                weightHistory: [{ date: today, weight: 75, bmi: 23.1 }],
+                history: []
+            };
+        }
+
+        let state = createDefaultState();
+        let activeTab = 'fitness';
+        let activeCardKey = 'strength';
+        let subType = { cardio: 'run', focus: 'study' };
+        let chartMode = 'stats';
+        let junkRange = 7;
+        let histFilter = 'all';
+        let diaryOpen = false;
+        let junkDraft = null;
+        let hudTimer = null;
+        let noticeQueue = [];
+        let noticeShowing = false;
+        let toastTimer = null;
+
+        // Firebase handles
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let saveTimeout = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'gta6-fitness-hud';
+
+        async function initCloud() {
+            if (typeof __firebase_config === 'undefined') return;
+            try {
+                const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
+                const { getAuth, signInAnonymously, signInWithCustomToken } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
+                const { getFirestore, doc, setDoc, onSnapshot } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+
+                const cfg = JSON.parse(__firebase_config);
+                const fbApp = initializeApp(cfg);
+                auth = getAuth(fbApp);
+                db = getFirestore(fbApp);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                if (!currentUser) return;
+
+                const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'gta6_tracker', 'state');
+                onSnapshot(ref, (snap) => {
+                    if (snap.exists() && snap.data().payload) {
+                        try {
+                            const parsed = JSON.parse(snap.data().payload);
+                            mergeState(parsed);
+                            syncDecay(false);
+                            renderAll();
+                        } catch (e) {
+                            console.error('Parse cloud state error:', e);
+                        }
+                    }
+                }, (err) => {
+                    console.error('Cloud snapshot error:', err);
+                });
+            } catch (err) {
+                console.error('Cloud init skipped:', err);
+            }
+        }
+
+        function scheduleSave() {
+            const dot = document.getElementById('sync-dot');
+            if (dot) dot.classList.add('saving');
+            try {
+                localStorage.setItem('gta6_fitness_state_v2', JSON.stringify(state));
+            } catch (e) {}
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(async () => {
+                if (db && currentUser) {
+                    try {
+                        const { doc, setDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+                        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'gta6_tracker', 'state');
+                        await setDoc(ref, { payload: JSON.stringify(state), updatedAt: Date.now() });
+                    } catch (e) {
+                        console.error('Cloud save error:', e);
+                    }
+                }
+                if (dot) dot.classList.remove('saving');
+            }, 400);
+        }
+
+        function ensureDayLog(ymd) {
+            if (!state.dayLogs[ymd]) {
+                state.dayLogs[ymd] = {
+                    strength: false, cardio: false, focus: false,
+                    dailyGain: { strength: 0, cardio: 0, focus: 0 },
+                    buffs: { strength: false, cardio: false, focus: false },
+                    pushups: 0, minox: false, clean: false,
+                    reelsMin: 0, reelsPenalized: false,
+                    junkCount: 0, junkKcal: 0, alcoholG: 0,
+                    dailyJunkTier: 0, weeklyPenaltyTiers: 0, alcoholPenalized: false,
+                    junkItems: [], meals: []
+                };
+            }
+            const l = state.dayLogs[ymd];
+            if (!l.dailyGain) l.dailyGain = { strength: 0, cardio: 0, focus: 0 };
+            if (!l.buffs) l.buffs = { strength: false, cardio: false, focus: false };
+            if (!Array.isArray(l.junkItems)) l.junkItems = [];
+            if (!Array.isArray(l.meals)) l.meals = [];
+            if (typeof l.pushups !== 'number') l.pushups = 0;
+            if (typeof l.reelsMin !== 'number') l.reelsMin = 0;
+            if (typeof l.reelsPenalized !== 'boolean') l.reelsPenalized = false;
+            if (typeof l.junkCount !== 'number') l.junkCount = 0;
+            if (typeof l.junkKcal !== 'number') l.junkKcal = 0;
+            if (typeof l.alcoholG !== 'number') l.alcoholG = 0;
+            if (typeof l.dailyJunkTier !== 'number') l.dailyJunkTier = 0;
+            if (typeof l.weeklyPenaltyTiers !== 'number') l.weeklyPenaltyTiers = 0;
+            return l;
+        }
+
+        // Dynamically derive today's extra HUD bar extensions from workouts, minoxidil, and logged meals
+        function recomputeDayBuffs(log) {
+            const buffs = {
+                strength: !!(log.strength || log.minox),
+                cardio: !!log.cardio,
+                focus: !!log.focus
+            };
+            if (Array.isArray(log.meals)) {
+                for (const m of log.meals) {
+                    const tags = getMealBadges(m);
+                    if (tags.includes('protein')) buffs.strength = true;
+                    if (tags.includes('energy')) buffs.cardio = true;
+                    if (tags.includes('focus')) buffs.focus = true;
+                }
+            }
+            // Reels > 20 min applies a Focus debuff that suppresses the daily Focus buff extension
+            if (log.reelsPenalized) {
+                buffs.focus = false;
+            }
+            log.buffs = buffs;
+            return buffs;
+        }
+
+        function getRolling7dJunk(today) {
+            let kcal = 0;
+            let tiers = 0;
+            for (let i = 0; i < 7; i++) {
+                const d = addDays(today, -i);
+                const l = state.dayLogs[d];
+                if (l) {
+                    kcal += l.junkKcal || 0;
+                    tiers += l.weeklyPenaltyTiers || 0;
+                }
+            }
+            return { kcal, tiers };
+        }
+
+        function mutateStat(statKey, delta) {
+            const s = state.stats[statKey];
+            const oldL = s.level;
+            const oldP = s.progress;
+            let level = oldL;
+            let prog = oldP + delta;
+            let up = false;
+            let down = false;
+
+            while (prog >= 100 && level < 4) {
+                prog -= 100;
+                level++;
+                up = true;
+            }
+            if (level === 4 && prog > 100) prog = 100;
+
+            while (prog < 0 && level > 1) {
+                prog += 100;
+                level--;
+                down = true;
+            }
+            if (level === 1 && prog < 0) prog = 0;
+
+            s.level = level;
+            s.progress = Number(prog.toFixed(4));
+            return { oldL, oldP, newL: level, newP: s.progress, up, down };
+        }
+
+        function addHistory(cat, title, detail, impacts = []) {
+            state.history.unshift({
+                date: getTodayYMD(),
+                time: getTimeHM(),
+                cat, title, detail,
+                impacts: Array.isArray(impacts) ? impacts : []
+            });
+            if (state.history.length > 250) state.history.pop();
+        }
+
+        function recordSnapshot() {
+            const today = getTodayYMD();
+            const total = (k) => Number(((state.stats[k].level - 1) * 100 + state.stats[k].progress).toFixed(1));
+            const snap = {
+                date: today,
+                strength: total('strength'),
+                cardio: total('cardio'),
+                focus: total('focus')
+            };
+            const idx = state.statSnapshots.findIndex(x => x.date === today);
+            if (idx >= 0) state.statSnapshots[idx] = snap;
+            else state.statSnapshots.push(snap);
+            if (state.statSnapshots.length > 90) state.statSnapshots.shift();
+        }
+
+        function syncDecay(notify = false) {
+            const today = getTodayYMD();
+            let decayedAny = false;
+            ['strength', 'cardio', 'focus'].forEach(k => {
+                const last = state.lastActiveDate[k] || today;
+                const missed = diffDays(last, today);
+                if (missed >= 3) {
+                    const blocks = Math.floor(missed / 3);
+                    const loss = blocks * 10;
+                    const res = mutateStat(k, -loss);
+                    state.lastActiveDate[k] = addDays(last, blocks * 3);
+                    addHistory('decay', `Пропуск (${STAT_CFG[k].ru})`, `${missed} дн. без активности`, [{ key: k, dir: 'down' }]);
+                    decayedAny = true;
+                    if (notify) {
+                        showHud(k, res.oldP, res.newP, -loss, `Пропуск ${missed} дн.`, `${STAT_CFG[k].en} debuffed`, STAT_CFG[k].ru);
+                        playSound('decay');
+                    }
+                }
+            });
+            if (decayedAny) {
+                recordSnapshot();
+                scheduleSave();
+            }
+        }
+
+        function mergeState(p) {
+            const def = createDefaultState();
+            const normStat = (k) => {
+                if (p.stats && typeof p.stats[k] === 'object') {
+                    return {
+                        level: Math.min(4, Math.max(1, Number(p.stats[k].level) || 1)),
+                        progress: Math.min(100, Math.max(0, Number(p.stats[k].progress) || 0))
+                    };
+                }
+                return def.stats[k];
+            };
+            state = {
+                ...def,
+                ...p,
+                stats: { strength: normStat('strength'), cardio: normStat('cardio'), focus: normStat('focus') },
+                lastActiveDate: { ...def.lastActiveDate, ...(p.lastActiveDate || {}) },
+                body: { ...def.body, ...(p.body || {}) },
+                minoxidilDates: Array.isArray(p.minoxidilDates) ? p.minoxidilDates : [],
+                cleanDays: Array.isArray(p.cleanDays) ? p.cleanDays : [],
+                dayLogs: p.dayLogs && typeof p.dayLogs === 'object' ? p.dayLogs : {},
+                statSnapshots: Array.isArray(p.statSnapshots) && p.statSnapshots.length ? p.statSnapshots : def.statSnapshots,
+                weightHistory: Array.isArray(p.weightHistory) && p.weightHistory.length ? p.weightHistory : def.weightHistory,
+                history: Array.isArray(p.history) ? p.history : []
+            };
+        }
+
+        /* ======================================================================
+           WEB AUDIO API (SYNTHESIZED GTA HUD SOUNDS)
+           ====================================================================== */
+        let audioCtx = null;
+        function playSound(type) {
+            if (!state.soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+
+                const tone = (freq, start, dur, wave = 'sine', gainVal = 0.08) => {
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.type = wave;
+                    osc.frequency.setValueAtTime(freq, now + start);
+                    g.gain.setValueAtTime(0.001, now + start);
+                    g.gain.exponentialRampToValueAtTime(gainVal, now + start + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+                    osc.connect(g);
+                    g.connect(audioCtx.destination);
+                    osc.start(now + start);
+                    osc.stop(now + start + dur + 0.02);
+                };
+
+                if (type === 'up') {
+                    tone(523.25, 0, 0.14, 'triangle', 0.09);
+                    tone(659.25, 0.08, 0.22, 'triangle', 0.09);
+                } else if (type === 'levelup') {
+                    tone(523.25, 0, 0.14, 'triangle', 0.1);
+                    tone(659.25, 0.09, 0.14, 'triangle', 0.1);
+                    tone(783.99, 0.18, 0.18, 'triangle', 0.1);
+                    tone(1046.5, 0.28, 0.35, 'sine', 0.11);
+                } else {
+                    tone(220, 0, 0.22, 'sawtooth', 0.07);
+                    tone(165, 0.14, 0.32, 'sawtooth', 0.07);
+                }
+            } catch (e) {}
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
+        }
+
+        /* ======================================================================
+           HUD OVERLAY ANIMATION & GTA 6 NOTIFICATION QUEUE
+           ====================================================================== */
+        const HUD_BAR_META = [
+            { key: 'strength', label: 'Здоровье', upText: 'Здоровье повышено', downText: 'Здоровье снижено', color: '#f4a4c0', icon: `<svg width="10" height="10" viewBox="0 0 24 24" fill="#f4a4c0"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>` },
+            { key: 'cardio', label: 'Выносливость', upText: 'Выносливость повышена', downText: 'Выносливость снижена', color: '#5eead4', icon: `<svg width="10" height="10" viewBox="0 0 24 24" fill="#5eead4"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>` },
+            { key: 'focus', label: 'Концентрация', upText: 'Концентрация повышена', downText: 'Концентрация снижена', color: '#a78bfa', icon: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.4"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5" fill="#a78bfa"/></svg>` }
+        ];
+
+        function buildGtaBarsHtml(isOverlay = false) {
+            const log = ensureDayLog(getTodayYMD());
+            recomputeDayBuffs(log);
+            return HUD_BAR_META.map(m => {
+                const lvl = state.stats[m.key].level;
+                const hasBuff = !!(log.buffs && log.buffs[m.key]);
+                const isDebuffed = m.key === 'focus' && !!log.reelsPenalized;
+                // Base bar (38%) + permanent extension per level above 1 (+16% each) + temporary daily extension (+12%)
+                const baseCls = isDebuffed ? 'gta-bar-seg debuff' : 'gta-bar-seg';
+                let segs = `<div class="${baseCls}" style="width:38%; background:${m.color};"></div>`;
+                for (let lv = 2; lv <= lvl; lv++) {
+                    segs += `<div class="${baseCls}" style="width:16%; background:${m.color};"></div>`;
+                }
+                if (hasBuff) {
+                    segs += `<div class="gta-bar-seg buff" style="width:12%; background:${m.color}; color:${m.color};"></div>`;
+                }
+
+                if (isOverlay) {
+                    return `
+                        <div class="gta-bar-row">
+                            <span class="gta-bar-icon" style="border-color:${m.color};">${m.icon}</span>
+                            <div class="gta-bar-rail hud-transparent">${segs}</div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="gta-bar-item">
+                        <div class="gta-bar-top">
+                            <span style="color:#e4e4ec; font-weight:600;">${m.label}</span>
+                            <span style="color:var(--text-dim);">Ур. ${lvl}/4</span>
+                        </div>
+                        <div class="gta-bar-row">
+                            <span class="gta-bar-icon" style="border-color:${m.color};">${m.icon}</span>
+                            <div class="gta-bar-rail">${segs}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function buildRightFeedHtml(keys, isNeg = false) {
+            return keys.map(k => {
+                const m = HUD_BAR_META.find(x => x.key === k) || HUD_BAR_META[0];
+                const col = isNeg ? '#ef4444' : m.color;
+                const txt = isNeg ? m.downText : m.upText;
+                return `
+                    <div class="hud-cr-line">
+                        <span class="hud-cr-text" style="color:${isNeg ? '#fca5a5' : '#fff'};">${txt}</span>
+                        <span class="gta-bar-icon" style="width:20px; height:20px; border-color:${col};">${m.icon}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showBuffHud(statKeys, isNeg = false) {
+            if (!statKeys || !statKeys.length) return;
+            enqueueGtaNotice({
+                mode: 'buff',
+                statKeys,
+                isNeg,
+                showTopBar: true,
+                showDpad: false,
+                sound: isNeg ? 'decay' : 'up'
+            });
+        }
+
+        function showHud(statKey, oldProg, newProg, delta, subText = '', bannerText = '', customTitle = '') {
+            const cfg = STAT_CFG[statKey];
+            const isNeg = delta < 0;
+            enqueueGtaNotice({
+                mode: 'stat',
+                statKey,
+                oldProg,
+                newProg,
+                delta,
+                isNeg,
+                title: customTitle || cfg.ru,
+                subtitle: `${delta > 0 ? '+' : ''}${Number(delta.toFixed(1))}%`,
+                extraSub: subText,
+                showTopBar: true,
+                showDpad: false
+            });
+        }
+
+        function showAppNotice(title, subtitle, opts = {}) {
+            enqueueGtaNotice({
+                mode: 'app',
+                title,
+                subtitle,
+                extraSub: opts.extraSub || '',
+                showTopBar: false,
+                showDpad: true,
+                sound: opts.sound || 'up'
+            });
+        }
+
+        function enqueueGtaNotice(item) {
+            noticeQueue.push(item);
+            if (!noticeShowing) processNoticeQueue();
+        }
+
+        function processNoticeQueue() {
+            if (!noticeQueue.length) {
+                noticeShowing = false;
+                return;
+            }
+            noticeShowing = true;
+            const item = noticeQueue.shift();
+
+            const tl = document.getElementById('hud-tl');
+            const cr = document.getElementById('hud-cr');
+            const brWrap = document.getElementById('hud-br-wrap');
+            const ringWrap = document.getElementById('hud-br-ring-wrap');
+            const appIconWrap = document.getElementById('hud-br-app-icon');
+            const dpad = document.getElementById('hud-dpad');
+
+            dpad.style.display = item.showDpad ? 'block' : 'none';
+
+            if (item.mode === 'buff') {
+                // Authentic GTA VI Top-Left 3-bar stack + Right-side stacked Russian buff lines
+                tl.innerHTML = buildGtaBarsHtml(true);
+                cr.innerHTML = buildRightFeedHtml(item.statKeys, item.isNeg);
+                tl.classList.add('show');
+                cr.classList.add('show');
+                if (item.sound) playSound(item.sound);
+            } else if (item.mode === 'stat') {
+                const cfg = STAT_CFG[item.statKey];
+                const isNeg = item.delta < 0;
+                const color = isNeg ? '#ef4444' : cfg.color;
+                const oldP = Math.max(0, Math.min(100, item.oldProg || 0));
+                const newP = Math.max(0, Math.min(100, item.newProg || 0));
+
+                ringWrap.style.display = 'flex';
+                appIconWrap.style.display = 'none';
+
+                // Top-left authentic 3-bar stack + right-side Russian notification
+                tl.innerHTML = buildGtaBarsHtml(true);
+                cr.innerHTML = buildRightFeedHtml([item.statKey], isNeg);
+
+                // Bottom-right GTA 6 Ring Card with white gained-segment highlight
+                const brCircle = document.getElementById('hud-br-circle');
+                const brDeltaArc = document.getElementById('hud-br-delta-arc');
+                brCircle.style.stroke = color;
+                brCircle.style.strokeDashoffset = HUD_RING_C * (1 - oldP / 100);
+                brDeltaArc.style.strokeDasharray = `0 ${HUD_RING_C}`;
+                brDeltaArc.style.strokeDashoffset = `0`;
+
+                document.getElementById('hud-br-icon').innerHTML = cfg.svg;
+                document.getElementById('hud-br-title').textContent = item.title;
+                const dEl = document.getElementById('hud-br-delta');
+                dEl.textContent = item.subtitle;
+                dEl.style.color = isNeg ? '#fca5a5' : '#e4e4ec';
+                document.getElementById('hud-br-sub').textContent = item.extraSub || '';
+
+                if (item.showTopBar) {
+                    tl.classList.add('show');
+                    cr.classList.add('show');
+                }
+                brWrap.classList.add('show');
+
+                requestAnimationFrame(() => {
+                    setTimeout(() => {
+                        brCircle.style.strokeDashoffset = HUD_RING_C * (1 - newP / 100);
+                        if (!isNeg && newP > oldP) {
+                            const gainPct = Math.max(4, newP - oldP);
+                            const startPct = Math.max(0, newP - gainPct);
+                            const gainLen = (gainPct / 100) * HUD_RING_C;
+                            brDeltaArc.style.strokeDasharray = `${gainLen.toFixed(1)} ${HUD_RING_C.toFixed(1)}`;
+                            brDeltaArc.style.strokeDashoffset = `${(-(startPct / 100) * HUD_RING_C).toFixed(1)}`;
+                        }
+                    }, 70);
+                });
+            } else {
+                // Fitness App Icon Notification (Дефицит калорий / Окно тренировки закрывается... / Потеря концентрации)
+                ringWrap.style.display = 'none';
+                appIconWrap.style.display = 'block';
+                appIconWrap.innerHTML = getFitnessAppIconSvg(46);
+
+                document.getElementById('hud-br-title').textContent = item.title;
+                const dEl = document.getElementById('hud-br-delta');
+                dEl.textContent = item.subtitle;
+                dEl.style.color = '#d8d8e2';
+                document.getElementById('hud-br-sub').textContent = item.extraSub || '';
+
+                brWrap.classList.add('show');
+                if (item.sound) playSound(item.sound);
+            }
+
+            clearTimeout(hudTimer);
+            hudTimer = setTimeout(() => {
+                tl.classList.remove('show');
+                cr.classList.remove('show');
+                brWrap.classList.remove('show');
+                setTimeout(() => processNoticeQueue(), 360);
+            }, 3400);
+        }
+
+        function checkInGameReminders() {
+            const today = getTodayYMD();
+            const log = ensureDayLog(today);
+            const hour = new Date().getHours();
+
+            const missedStr = Math.max(0, diffDays(state.lastActiveDate.strength || today, today));
+            const missedCar = Math.max(0, diffDays(state.lastActiveDate.cardio || today, today));
+            const missedFoc = Math.max(0, diffDays(state.lastActiveDate.focus || today, today));
+            const maxPhysMiss = Math.max(missedStr, missedCar);
+
+            if (maxPhysMiss >= 1 || (hour >= 19 && !log.strength && !log.cardio)) {
+                const sub = maxPhysMiss >= 2
+                    ? `Пропуск ${maxPhysMiss}д/3д — скоро штраф -10%`
+                    : 'Успейте потренироваться, чтобы сохранить прогресс';
+                showAppNotice('Окно тренировки закрывается...', sub, { sound: 'decay' });
+            }
+
+            if (missedFoc >= 1 || (hour >= 20 && !log.focus)) {
+                showAppNotice('Потеря концентрации', 'Без обучения вы теряете концентрацию', { sound: 'decay' });
+            }
+        }
+
+        /* ======================================================================
+           CORE WORKOUT & BODY ACTIONS
+           ====================================================================== */
+        const CAP_REACHED_MSG = 'Дальнейшие тренировки не увеличат показатели сегодня. Дождитесь восстановления';
+
+        function applyGain(statKey, reqDelta, cat, title, detail, opts = {}) {
+            const today = getTodayYMD();
+            const log = ensureDayLog(today);
+            let actual = reqDelta;
+            let capHit = false;
+
+            if (reqDelta > 0 && opts.respectCap !== false) {
+                const used = log.dailyGain[statKey] || 0;
+                const rem = Math.max(0, DAILY_CAP - used);
+                if (rem <= 0.001) {
+                    actual = 0;
+                    capHit = true;
+                } else {
+                    actual = Math.min(reqDelta, rem);
+                    log.dailyGain[statKey] = Number((used + actual).toFixed(4));
+                    if (log.dailyGain[statKey] >= DAILY_CAP - 0.005) capHit = true;
+                }
+            }
+
+            const res = mutateStat(statKey, actual);
+            if (opts.markActive !== false) {
+                state.lastActiveDate[statKey] = today;
+                log[statKey] = true;
+            }
+
+            const impacts = [];
+            if (actual > 0) impacts.push({ key: statKey, dir: 'up' });
+            else if (actual < 0) impacts.push({ key: statKey, dir: 'down' });
+
+            if (opts.secBonus) {
+                const sk = opts.secBonus.key;
+                const sUsed = log.dailyGain[sk] || 0;
+                const sRem = Math.max(0, DAILY_CAP - sUsed);
+                const sAct = Math.min(opts.secBonus.amount, sRem);
+                if (sAct > 0.001) {
+                    log.dailyGain[sk] = Number((sUsed + sAct).toFixed(4));
+                    mutateStat(sk, sAct);
+                    state.lastActiveDate[sk] = today;
+                    log[sk] = true;
+                    impacts.push({ key: sk, dir: 'up' });
+                }
+            }
+
+            recomputeDayBuffs(log);
+            addHistory(cat, title, detail, impacts);
+            recordSnapshot();
+            scheduleSave();
+            renderAll();
+            if (opts.closeSheet !== false) closeBottomSheet();
+
+            if (actual === 0 && opts.respectCap !== false) {
+                showToast(CAP_REACHED_MSG);
+                return;
+            }
+
+            const sub = opts.subText || (res.up ? `LEVEL UP! Level ${res.newL}/4` : (capHit ? CAP_REACHED_MSG : ''));
+            const banner = res.up ? `${STAT_CFG[statKey].en} LEVEL UP!` : (opts.banner || '');
+            showHud(statKey, res.up ? 0 : res.oldP, res.newP, actual, sub, banner, opts.cardTitle || '');
+            playSound(res.up ? 'levelup' : 'up');
+        }
+
+        function logPushups(reps) {
+            const n = Math.max(1, parseInt(reps, 10) || 0);
+            const log = ensureDayLog(getTodayYMD());
+            const lvl = state.stats.strength.level;
+            const norm = LEVEL_NORMS.strength.pushups[lvl];
+            log.pushups += n;
+            applyGain('strength', (n / norm) * DAILY_CAP, 'workout', 'Отжимания', `${n} повт. (L${lvl}: ${norm})`);
+        }
+
+        function logStrengthWorkout() {
+            applyGain('strength', DAILY_CAP, 'workout', 'Силовая тренировка', 'Зал / Воркаут', {
+                secBonus: { key: 'cardio', amount: 1.0 }
+            });
+        }
+
+        function logCardio(val) {
+            const v = Math.max(0.1, parseFloat(val) || 0);
+            const t = subType.cardio;
+            const lvl = state.stats.cardio.level;
+            const norm = LEVEL_NORMS.cardio[t][lvl];
+            const meta = { run: ['Бег', 'км'], swim: ['Плавание', 'м'], cardio: ['Кардио', 'мин'] }[t];
+            applyGain('cardio', (v / norm) * DAILY_CAP, 'workout', meta[0], `${v} ${meta[1]} (L${lvl}: ${norm} ${meta[1]})`);
+        }
+
+        function logFocus(mins) {
+            const v = Math.max(1, parseInt(mins, 10) || 0);
+            const t = subType.focus;
+            const lvl = state.stats.focus.level;
+            const norm = LEVEL_NORMS.focus[t][lvl];
+            const title = t === 'meditation' ? 'Медитация' : 'Чтение / Учёба';
+            applyGain('focus', (v / norm) * DAILY_CAP, 'workout', title, `${v} мин (L${lvl}: ${norm} мин)`);
+        }
+
+        function logMinoxidil() {
+            const today = getTodayYMD();
+            if (state.minoxidilDates.includes(today)) return;
+            state.minoxidilDates.push(today);
+            const log = ensureDayLog(today);
+            log.minox = true;
+            recomputeDayBuffs(log);
+            applyGain('strength', 1.0, 'minox', 'Миноксидил', 'Ежедневный уход', {
+                cardTitle: 'Здоровье',
+                closeSheet: false, markActive: false, respectCap: false
+            });
+        }
+
+        function markCleanDay() {
+            const today = getTodayYMD();
+            const log = ensureDayLog(today);
+            if (log.junkCount > 0) {
+                showToast('Сегодня уже записана вредная еда');
+                return;
+            }
+            if (!state.cleanDays.includes(today)) {
+                state.cleanDays.push(today);
+                log.clean = true;
+                addHistory('clean', 'Чистый день', 'Без вредной еды и алкоголя', [{ key: 'clean', dir: 'up' }]);
+                scheduleSave();
+                renderAll();
+                showToast('Отмечен чистый день ✓');
+            }
+        }
+
+        function logReels(mins) {
+            const n = Math.max(0, parseInt(mins, 10) || 0);
+            if (n <= 0) {
+                showToast('Укажите количество минут');
+                return;
+            }
+            const today = getTodayYMD();
+            const log = ensureDayLog(today);
+            log.reelsMin += n;
+
+            const inp = document.getElementById('inp-reels-min');
+            if (inp) inp.value = '';
+
+            if (!log.reelsPenalized && log.reelsMin > 20) {
+                log.reelsPenalized = true;
+                const res = mutateStat('focus', -1.0);
+                recomputeDayBuffs(log);
+                addHistory('junk', 'Рилсы / Shorts', `${log.reelsMin} мин за день`, [{ key: 'focus', dir: 'down' }]);
+                recordSnapshot();
+                scheduleSave();
+                renderAll();
+                showHud('focus', res.oldP, res.newP, -1.0, 'Дебафф: >20 мин за день', 'Концентрация снижена', 'Концентрация');
+                playSound('decay');
+            } else {
+                addHistory('junk', 'Рилсы / Shorts', `+${n} мин (всего ${log.reelsMin} мин)`, []);
+                scheduleSave();
+                renderAll();
+                showToast(`Рилсы: сегодня ${log.reelsMin} мин`);
+            }
+        }
+
+        /* ======================================================================
+           JUNK FOOD & ALCOHOL SHEET + SILENT PENALTY ENGINE
+           ====================================================================== */
+        function openJunkSheet(idx) {
+            const item = JUNK_ITEMS[idx];
+            if (!item) return;
+            junkDraft = {
+                ...item,
+                amount: item.def,
+                customName: item.isCustom ? '' : item.name
+            };
+            renderJunkSheet();
+            openBottomSheet();
+        }
+
+        function updateJunkCalcDisplay() {
+            if (!junkDraft) return;
+            const amt = Math.max(0, parseInt(junkDraft.amount, 10) || 0);
+            const kcal = Math.round((amt / 100) * (junkDraft.kcal100 || 0));
+            const kcalEl = document.getElementById('junk-kcal-val');
+            if (kcalEl) kcalEl.textContent = `${kcal} ккал`;
+            const metaEl = document.getElementById('junk-meta-val');
+            if (metaEl) metaEl.textContent = `${amt} ${junkDraft.unit} • ${junkDraft.kcal100} ккал / 100 ${junkDraft.unit}`;
+            const unitEl = document.getElementById('junk-unit-label');
+            if (unitEl) unitEl.textContent = junkDraft.unit;
+        }
+
+        function syncJunkAmount(val, source) {
+            if (!junkDraft) return;
+            const parsed = parseInt(val, 10);
+            const amt = isNaN(parsed) ? 0 : Math.max(0, parsed);
+            junkDraft.amount = amt;
+
+            const slider = document.getElementById('junk-slider');
+            const manual = document.getElementById('junk-manual');
+            if (source === 'slider' && manual) {
+                manual.value = amt;
+            } else if (source === 'manual' && slider) {
+                slider.value = Math.min(junkDraft.max, Math.max(junkDraft.min, amt));
+            }
+            updateJunkCalcDisplay();
+        }
+
+        function renderJunkSheet() {
+            if (!junkDraft) return;
+            const amt = Math.max(0, parseInt(junkDraft.amount, 10) || 0);
+            const kcal = Math.round((amt / 100) * (junkDraft.kcal100 || 0));
+            const sliderVal = Math.min(junkDraft.max, Math.max(junkDraft.min, amt));
+
+            const customFields = junkDraft.isCustom ? `
+                <div class="form-grid-2" style="margin-bottom:12px;">
+                    <div class="field" style="grid-column: span 2;">
+                        <label>Название</label>
+                        <input type="text" class="input-dark" placeholder="Например: Шаурма или Коктейль" value="${junkDraft.customName || ''}" oninput="window.app.setCustomJunk('customName', this.value)">
+                    </div>
+                    <div class="field">
+                        <label>Ккал на 100 ${junkDraft.unit}</label>
+                        <input type="number" min="1" class="input-dark" value="${junkDraft.kcal100}" oninput="window.app.setCustomJunk('kcal100', this.value)">
+                    </div>
+                    <div class="field">
+                        <label>Единица</label>
+                        <select class="input-dark" onchange="window.app.setCustomJunk('unit', this.value)">
+                            <option value="г" ${junkDraft.unit === 'г' ? 'selected' : ''}>Граммы (г)</option>
+                            <option value="мл" ${junkDraft.unit === 'мл' ? 'selected' : ''}>Миллилитры (мл)</option>
+                        </select>
+                    </div>
+                </div>
+            ` : '';
+
+            document.getElementById('sheet-content').innerHTML = `
+                <div class="sheet-header">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span style="font-size:24px;">${junkDraft.icon}</span>
+                        <div>
+                            <div class="sheet-title">${junkDraft.name}</div>
+                            <div class="sheet-sub">${junkDraft.cat}</div>
+                        </div>
+                    </div>
+                    <button class="close-btn" onclick="window.app.closeBottomSheet()">✕</button>
+                </div>
+
+                ${customFields}
+
+                <div class="portion-box">
+                    <div id="junk-kcal-val" class="portion-kcal">${kcal} ккал</div>
+                    <div id="junk-meta-val" class="portion-meta">${amt} ${junkDraft.unit} • ${junkDraft.kcal100} ккал / 100 ${junkDraft.unit}</div>
+                    <div class="slider-row">
+                        <input id="junk-slider" type="range" class="neon-slider" min="${junkDraft.min}" max="${junkDraft.max}" step="${junkDraft.step}" value="${sliderVal}" oninput="window.app.syncJunkAmount(this.value, 'slider')">
+                        <div class="manual-amt-wrap">
+                            <input id="junk-manual" type="number" min="1" class="manual-amt-input" value="${amt}" oninput="window.app.syncJunkAmount(this.value, 'manual')">
+                            <span id="junk-unit-label" class="manual-amt-unit">${junkDraft.unit}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-grid-2" style="margin-bottom:0;">
+                    <button class="btn-full btn-ghost" onclick="window.app.closeBottomSheet()">Отмена</button>
+                    <button class="btn-full btn-red" onclick="window.app.confirmJunk()">Записать</button>
+                </div>
+            `;
+        }
+
+        function confirmJunk() {
+            if (!junkDraft) return;
+            const amt = Math.max(1, parseInt(junkDraft.amount, 10) || 0);
+            const name = junkDraft.isCustom ? ((junkDraft.customName || '').trim() || 'Вредная еда') : junkDraft.name;
+            const kcal = Math.round((amt / 100) * (junkDraft.kcal100 || 0));
+            const alcG = Number(((amt / 100) * (junkDraft.alc100 || 0)).toFixed(1));
+
+            const today = getTodayYMD();
+            const log = ensureDayLog(today);
+
+            // Cancel clean day if junk is logged
+            const cleanIdx = state.cleanDays.indexOf(today);
+            if (cleanIdx >= 0) state.cleanDays.splice(cleanIdx, 1);
+            log.clean = false;
+
+            log.junkCount += 1;
+            log.junkKcal += kcal;
+            log.alcoholG = Number((log.alcoholG + alcG).toFixed(1));
+            log.junkItems.push({
+                name,
+                cat: junkDraft.cat,
+                amount: amt,
+                unit: junkDraft.unit,
+                kcal,
+                alcG,
+                time: getTimeHM()
+            });
+
+            // Silent background penalty calculation (daily thresholds, 7-day rolling buffer, alcohol)
+            let strLoss = 0;
+            let carLoss = 0;
+            let focLoss = 0;
+
+            const newDailyTier = log.junkKcal >= DAILY_JUNK_HEAVY ? 2 : (log.junkKcal >= DAILY_JUNK_SAFE ? 1 : 0);
+            if (newDailyTier > log.dailyJunkTier) {
+                if (log.dailyJunkTier === 0 && newDailyTier === 1) {
+                    strLoss += 1.5;
+                } else if (log.dailyJunkTier === 0 && newDailyTier === 2) {
+                    strLoss += 4.0;
+                    carLoss += 1.0;
+                } else if (log.dailyJunkTier === 1 && newDailyTier === 2) {
+                    strLoss += 2.5;
+                    carLoss += 1.0;
+                }
+                log.dailyJunkTier = newDailyTier;
+            }
+
+            const rolling = getRolling7dJunk(today);
+            const expectedWeeklyTiers = rolling.kcal > WEEKLY_JUNK_SAFE
+                ? Math.floor((rolling.kcal - WEEKLY_JUNK_SAFE) / WEEKLY_JUNK_STEP)
+                : 0;
+            if (expectedWeeklyTiers > rolling.tiers) {
+                const addedTiers = expectedWeeklyTiers - rolling.tiers;
+                log.weeklyPenaltyTiers += addedTiers;
+                strLoss += addedTiers * 3.0;
+            }
+
+            if (!log.alcoholPenalized && log.alcoholG > DAILY_ALC_SAFE) {
+                log.alcoholPenalized = true;
+                strLoss += 2.0;
+                focLoss += 2.0;
+            }
+
+            const impacts = [];
+            let strRes = null;
+            let carRes = null;
+            let focRes = null;
+
+            if (strLoss > 0) {
+                strRes = mutateStat('strength', -strLoss);
+                impacts.push({ key: 'strength', dir: 'down' });
+            }
+            if (carLoss > 0) {
+                carRes = mutateStat('cardio', -carLoss);
+                impacts.push({ key: 'cardio', dir: 'down' });
+            }
+            if (focLoss > 0) {
+                focRes = mutateStat('focus', -focLoss);
+                impacts.push({ key: 'focus', dir: 'down' });
+            }
+
+            addHistory('junk', name, `${amt} ${junkDraft.unit} • ${kcal} ккал`, impacts);
+            recordSnapshot();
+            scheduleSave();
+            renderAll();
+            closeBottomSheet();
+
+            if (strLoss > 0 || carLoss > 0 || focLoss > 0) {
+                if (strRes) showHud('strength', strRes.oldP, strRes.newP, -strLoss, name, 'Здоровье снижено', 'Здоровье');
+                if (carRes) showHud('cardio', carRes.oldP, carRes.newP, -carLoss, name, 'Выносливость снижена', 'Кардиотренировка');
+                if (focRes) showHud('focus', focRes.oldP, focRes.newP, -focLoss, name, 'Концентрация снижена', 'Концентрация');
+                playSound('decay');
+            } else {
+                showToast(`Записано: ${name} (${kcal} ккал)`);
+            }
+        }
+
+        /* ======================================================================
+           BMI, MACROS & OPTIONAL DIARY
+           ====================================================================== */
+        function getAutoActivityStats(today) {
+            let activeDays = 0;
+            for (let i = 0; i < 7; i++) {
+                const d = addDays(today, -i);
+                const l = state.dayLogs[d];
+                if (l && (l.strength || l.cardio)) {
+                    activeDays++;
+                }
+            }
+            if (activeDays === 0) return { activeDays, mult: 1.2, label: 'Сидячий' };
+            if (activeDays <= 2) return { activeDays, mult: 1.375, label: 'База' };
+            if (activeDays <= 5) return { activeDays, mult: 1.55, label: 'Плотный движ' };
+            return { activeDays, mult: 1.725, label: 'Хардкор-гринд' };
+        }
+
+        function pluralActiveDays(n) {
+            if (n === 1) return 'активный день';
+            if (n >= 2 && n <= 4) return 'активных дня';
+            return 'активных дней';
+        }
+
+        function calcMacros(b) {
+            const hM = b.height / 100;
+            const bmi = Number((b.weight / (hM * hM)).toFixed(1));
+            let bmiText = 'Норма';
+            let bmiAdj = 1.0;
+            if (bmi < 18.5) { bmiText = 'Дефицит веса'; bmiAdj = 1.05; }
+            else if (bmi >= 25 && bmi < 30) { bmiText = 'Избыточный вес'; bmiAdj = 0.95; }
+            else if (bmi >= 30) { bmiText = 'Ожирение'; bmiAdj = 0.9; }
+
+            const actMult = b.activity === 'auto'
+                ? getAutoActivityStats(getTodayYMD()).mult
+                : (parseFloat(b.activity) || 1.55);
+
+            const bmr = (10 * b.weight) + (6.25 * b.height) - (5 * b.age) + (b.sex === 'm' ? 5 : -161);
+            let tdee = bmr * actMult * bmiAdj;
+            let protPerKg = 1.8, fatPerKg = 0.9;
+            if (b.goal === 'cut') { tdee *= 0.85; protPerKg = 2.1; fatPerKg = 0.8; }
+            else if (b.goal === 'bulk') { tdee *= 1.12; protPerKg = 2.0; fatPerKg = 1.0; }
+
+            const kcal = Math.round(tdee);
+            const prot = Math.round(b.weight * protPerKg);
+            const fat = Math.round(b.weight * fatPerKg);
+            const carb = Math.max(50, Math.round((kcal - prot * 4 - fat * 9) / 4));
+            return { bmi, bmiText, kcal, prot, fat, carb };
+        }
+
+        function updateBodyDraft() {
+            const prevGoal = state.body.goal;
+            state.body.weight = Math.max(30, parseFloat(document.getElementById('inp-weight').value) || 75);
+            state.body.height = Math.max(120, parseFloat(document.getElementById('inp-height').value) || 180);
+            state.body.age = Math.max(12, parseInt(document.getElementById('inp-age').value, 10) || 22);
+            state.body.sex = document.getElementById('inp-sex').value;
+            state.body.goal = document.getElementById('inp-goal').value;
+            const actVal = document.getElementById('inp-activity').value;
+            state.body.activity = actVal === 'auto' ? 'auto' : (parseFloat(actVal) || 1.55);
+            renderBodyMacros();
+            renderHomeBodyCards();
+            if (prevGoal !== state.body.goal) {
+                const bal = getCalorieBalanceInfo(state.body.goal);
+                showAppNotice(bal.title, bal.sub, { sound: 'up' });
+            }
+            scheduleSave();
+        }
+
+        function saveBodyParams() {
+            updateBodyDraft();
+            const today = getTodayYMD();
+            const m = calcMacros(state.body);
+            const idx = state.weightHistory.findIndex(x => x.date === today);
+            const rec = { date: today, weight: state.body.weight, bmi: m.bmi };
+            if (idx >= 0) state.weightHistory[idx] = rec;
+            else state.weightHistory.push(rec);
+            if (state.weightHistory.length > 60) state.weightHistory.shift();
+            scheduleSave();
+            renderAnalytics();
+            const bal = getCalorieBalanceInfo(state.body.goal);
+            showAppNotice(bal.title, bal.sub, { extraSub: `${state.body.weight} кг • ИМТ ${m.bmi}`, sound: 'up' });
+        }
+
+        function addNormalMeal() {
+            const name = document.getElementById('meal-name').value.trim() || 'Приём пищи';
+            const kcal = parseInt(document.getElementById('meal-kcal').value, 10) || 0;
+            const prot = parseInt(document.getElementById('meal-prot').value, 10) || 0;
+            const fat = parseInt(document.getElementById('meal-fat').value, 10) || 0;
+            const carb = parseInt(document.getElementById('meal-carb').value, 10) || 0;
+            if (kcal <= 0) { showToast('Укажите калории'); return; }
+            const log = ensureDayLog(getTodayYMD());
+            const badges = getMealBadges({ prot, carb, kcal });
+            log.meals.push({ name, kcal, prot, fat, carb, badges, time: getTimeHM() });
+
+            recomputeDayBuffs(log);
+            const buffedKeys = getBadgeStatKeys(badges);
+
+            document.getElementById('meal-name').value = '';
+            document.getElementById('meal-kcal').value = '';
+            document.getElementById('meal-prot').value = '';
+            document.getElementById('meal-fat').value = '';
+            document.getElementById('meal-carb').value = '';
+            scheduleSave();
+            renderAll();
+            if (buffedKeys.length) showBuffHud(buffedKeys, false);
+            else showToast('Записано в дневник');
+        }
+
+        function getBadgeStatKeys(badges) {
+            const keys = [];
+            if (badges.includes('energy')) keys.push('cardio');
+            if (badges.includes('focus')) keys.push('focus');
+            if (badges.includes('protein')) keys.push('strength');
+            return keys;
+        }
+
+        function addHealthyPreset(idx) {
+            const p = HEALTHY_PRESETS[idx];
+            if (!p) return;
+            const log = ensureDayLog(getTodayYMD());
+            log.meals.push({
+                name: p.name, kcal: p.kcal, prot: p.prot, fat: p.fat, carb: p.carb,
+                badges: p.badges, time: getTimeHM()
+            });
+            recomputeDayBuffs(log);
+            const buffedKeys = getBadgeStatKeys(p.badges);
+            scheduleSave();
+            renderAll();
+            if (buffedKeys.length) showBuffHud(buffedKeys, false);
+            else { playSound('up'); showToast(`Добавлено: ${p.name}`); }
+        }
+
+        function calcPhysique() {
+            const lvl = state.stats.strength.level;
+            const m = calcMacros(state.body);
+            const muscleMap = { 1: 'Низкая', 2: 'Средняя', 3: 'Высокая', 4: 'Максимально развитая' };
+            let fat = 'Средняя';
+            let fatTier = 1;
+            if (m.bmi < 19.5) { fat = 'Низкая'; fatTier = 0; }
+            else if (m.bmi < 25) { fat = 'Средняя'; fatTier = 1; }
+            else if (m.bmi < 30) { fat = 'Высокая'; fatTier = 2; }
+            else { fat = 'Максимальная'; fatTier = 3; }
+
+            let title = 'Среднее телосложение';
+            if (lvl === 4 && fatTier <= 1) title = 'Как у бодибилдера';
+            else if (lvl >= 3 && fatTier === 2) title = 'Крупное атлетичное';
+            else if (lvl >= 2 && fatTier === 3) title = 'Атлетичное с лишним весом';
+            else if (lvl === 3 && fatTier <= 1) title = 'Подтянутое атлетичное';
+            else if (lvl === 2 && fatTier <= 1) title = 'Спортивное';
+            else if (lvl === 2 && fatTier === 2) title = 'Крупное атлетичное';
+            else if (lvl === 1 && fatTier === 0) title = 'Худощавое';
+            else if (lvl === 1 && fatTier >= 2) title = 'С лишним весом';
+
+            return { title, muscle: muscleMap[lvl] || 'Низкая', fat };
+        }
+
+        function getCalorieBalanceInfo(goal) {
+            if (goal === 'cut') return { title: 'Дефицит калорий', sub: 'Вы сбросите вес' };
+            if (goal === 'bulk') return { title: 'Профицит калорий', sub: 'Вы наберёте вес' };
+            return { title: 'Баланс калорий', sub: 'Вы сохраните свой вес' };
+        }
+
+        function renderHomeBodyCards() {
+            const phys = calcPhysique();
+            const m = calcMacros(state.body);
+            const bal = getCalorieBalanceInfo(state.body.goal);
+
+            const pTitle = document.getElementById('physique-title');
+            if (pTitle) pTitle.textContent = phys.title;
+            const pMus = document.getElementById('physique-muscle');
+            if (pMus) pMus.textContent = `Мышечная масса — ${phys.muscle}`;
+            const pFat = document.getElementById('physique-fat');
+            if (pFat) pFat.textContent = `Жировая масса — ${phys.fat}`;
+
+            const bTitle = document.getElementById('balance-title');
+            if (bTitle) bTitle.textContent = bal.title;
+            const bSub = document.getElementById('balance-sub');
+            if (bSub) bSub.textContent = bal.sub;
+            const bKcal = document.getElementById('balance-kcal');
+            if (bKcal) bKcal.textContent = `${m.kcal} ккал`;
+        }
+
+        function getWorkoutWindowFill(statKey, today) {
+            const missed = Math.max(0, diffDays(state.lastActiveDate[statKey] || today, today));
+            const now = new Date();
+            const elapsedHoursToday = now.getHours() + now.getMinutes() / 60;
+            // 72-hour window before decay: smoothly shrinks every minute as training deadline approaches
+            const hoursRemaining = Math.max(2, (3 - missed) * 24 - elapsedHoursToday);
+            return Math.min(100, Math.max(4, (hoursRemaining / 72) * 100));
+        }
+
+        function renderWorkoutInset(k, today, log) {
+            const insetEl = document.getElementById(`inset-${k}`);
+            if (!insetEl) return;
+            const used = Math.min(DAILY_CAP, log.dailyGain[k] || 0);
+            const capDone = used >= DAILY_CAP - 0.01;
+
+            if (capDone) {
+                insetEl.innerHTML = `
+                    <div class="inset-window done-rest">
+                        <div class="rest-text">Тренировка завершена.<br>Отдыхайте и восстанавливайтесь</div>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a9aa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                `;
+            } else {
+                const barCol = k === 'strength' ? '#f4a4c0' : (k === 'cardio' ? '#5eead4' : '#a78bfa');
+                const cls = k === 'strength' ? 'open-pink' : (k === 'cardio' ? 'open-teal' : 'open-purple');
+                const remPct = getWorkoutWindowFill(k, today);
+                insetEl.innerHTML = `
+                    <div class="inset-window ${cls}">
+                        <div class="inset-window-head">
+                            <span>Окно тренировки</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="${barCol}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 2h12"></path><path d="M6 22h12"></path>
+                                <path d="M7 2v4a5 5 0 0 0 5 5 5 5 0 0 0 5-5V2"></path>
+                                <path d="M7 22v-4a5 5 0 0 1 5-5 5 5 0 0 1 5 5v4"></path>
+                            </svg>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:${remPct.toFixed(1)}%; background:${barCol};"></div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderAll() {
+            const today = getTodayYMD();
+            const log = ensureDayLog(today);
+            recomputeDayBuffs(log);
+
+            // Header
+            document.getElementById('user-name').textContent = state.userName || 'Alexander';
+            document.getElementById('icon-sound-on').style.display = state.soundEnabled ? 'block' : 'none';
+            document.getElementById('icon-sound-off').style.display = state.soundEnabled ? 'none' : 'block';
+            document.getElementById('btn-sound').classList.toggle('muted', !state.soundEnabled);
+
+            // Fitness Cards (clean GTA VI style without raw percentage text)
+            let doneToday = 0;
+            ['strength', 'cardio', 'focus'].forEach(k => {
+                const s = state.stats[k];
+                const p = Math.min(100, Math.max(0, s.progress));
+                const missed = Math.max(0, diffDays(state.lastActiveDate[k] || today, today));
+                if (log[k]) doneToday++;
+
+                const isMax = s.level === 4 && p >= 100;
+                document.getElementById(`sub-${k}`).textContent = isMax ? 'Уровень 4/4 • MAX' : `Уровень ${s.level}/4`;
+                document.getElementById(`ring-${k}`).style.strokeDashoffset = RING_C * (1 - p / 100);
+                document.getElementById(`card-${k}`).classList.toggle('selected', activeCardKey === k);
+
+                const used = Math.min(DAILY_CAP, log.dailyGain[k] || 0);
+                const capDone = used >= DAILY_CAP - 0.01;
+
+                renderWorkoutInset(k, today, log);
+
+                const meta = document.getElementById(`meta-${k}`);
+                meta.className = 'stat-meta';
+                if (missed === 0) meta.textContent = capDone ? 'Норма дня выполнена ✓' : (log[k] ? 'Активно сегодня' : 'Сегодня');
+                else if (missed === 1) meta.textContent = 'Пропуск: 1д/3д';
+                else { meta.textContent = `⚠ Пропуск: ${missed}д/3д`; meta.classList.add('warn'); }
+            });
+
+            // Status
+            const cond = document.getElementById('user-condition');
+            const overload = log.junkKcal >= DAILY_JUNK_SAFE || log.alcoholG > DAILY_ALC_SAFE;
+            cond.className = 'user-condition';
+            if (overload) { cond.textContent = 'Перегрузка'; cond.classList.add('overload'); }
+            else if (doneToday === 3) { cond.textContent = 'Отличная форма'; cond.classList.add('peak'); }
+            else cond.textContent = 'В норме';
+
+            // Sync GTA VI 3-Bar HUD in Body tab and Widget
+            const barsHtml = buildGtaBarsHtml(false);
+            const bodyBarsEl = document.getElementById('body-hud-bars');
+            if (bodyBarsEl) bodyBarsEl.innerHTML = barsHtml;
+            const widgetBarsEl = document.getElementById('widget-hud-bars');
+            if (widgetBarsEl) widgetBarsEl.innerHTML = barsHtml;
+            const wName = document.getElementById('widget-user-name');
+            if (wName) wName.textContent = state.userName || 'Alexander';
+            const wCond = document.getElementById('widget-condition');
+            if (wCond) {
+                wCond.textContent = cond.textContent;
+                wCond.style.color = overload ? 'var(--red)' : (doneToday === 3 ? 'var(--teal)' : 'var(--green)');
+            }
+
+            // Home screen Тело и рацион cards
+            renderHomeBodyCards();
+
+            // Body Tab
+            const minoxDone = state.minoxidilDates.includes(today);
+            const btnM = document.getElementById('btn-minox');
+            btnM.textContent = minoxDone ? 'Готово ✓' : 'Отметить';
+            btnM.classList.toggle('done', minoxDone);
+            document.getElementById('minox-sub').textContent = `1 раз в день • Всего: ${state.minoxidilDates.length} дн.`;
+
+            const btnClean = document.getElementById('btn-clean-day');
+            btnClean.classList.toggle('active', state.cleanDays.includes(today));
+
+            // Neutral Junk Stat (penalties work silently under the hood)
+            const dKcal = log.junkKcal || 0;
+            const todayJunkEl = document.getElementById('junk-today-kcal');
+            if (todayJunkEl) todayJunkEl.textContent = `${dKcal} ккал`;
+
+            // Reels Stat
+            const reelsEl = document.getElementById('reels-today-min');
+            if (reelsEl) {
+                const rMin = log.reelsMin || 0;
+                reelsEl.textContent = `${rMin} мин`;
+                reelsEl.style.color = rMin > 20 ? 'var(--red)' : '#fff';
+            }
+
+            // Sync Body Form Inputs
+            document.getElementById('inp-weight').value = state.body.weight;
+            document.getElementById('inp-height').value = state.body.height;
+            document.getElementById('inp-age').value = state.body.age;
+            document.getElementById('inp-sex').value = state.body.sex;
+            document.getElementById('inp-goal').value = state.body.goal;
+            document.getElementById('inp-activity').value = String(state.body.activity);
+            renderBodyMacros();
+            renderDiary();
+            renderAnalytics();
+        }
+
+        function renderBodyMacros() {
+            const m = calcMacros(state.body);
+            document.getElementById('bmi-badge').textContent = `ИМТ: ${m.bmi} • ${m.bmiText}`;
+            document.getElementById('norm-kcal').textContent = m.kcal;
+            document.getElementById('norm-prot').textContent = `${m.prot}г`;
+            document.getElementById('norm-fat').textContent = `${m.fat}г`;
+            document.getElementById('norm-carb').textContent = `${m.carb}г`;
+
+            const autoInfo = document.getElementById('auto-activity-info');
+            if (autoInfo) {
+                if (state.body.activity === 'auto') {
+                    const st = getAutoActivityStats(getTodayYMD());
+                    autoInfo.textContent = `За 7 дн.: ${st.activeDays} ${pluralActiveDays(st.activeDays)} → ${st.label} (×${st.mult})`;
+                    autoInfo.style.display = 'block';
+                } else {
+                    autoInfo.style.display = 'none';
+                }
+            }
+        }
+
+        function renderDiary() {
+            const log = ensureDayLog(getTodayYMD());
+            const meals = log.meals || [];
+            const totals = meals.reduce((acc, m) => {
+                acc.kcal += m.kcal || 0;
+                acc.prot += m.prot || 0;
+                acc.fat += m.fat || 0;
+                acc.carb += m.carb || 0;
+                return acc;
+            }, { kcal: 0, prot: 0, fat: 0, carb: 0 });
+
+            const totalsEl = document.getElementById('diary-totals');
+            if (totalsEl) {
+                totalsEl.textContent = `Сегодня: ${totals.kcal} ккал • Б ${totals.prot}г / Ж ${totals.fat}г / У ${totals.carb}г`;
+            }
+
+            const listEl = document.getElementById('diary-list');
+            if (!listEl) return;
+            if (!meals.length) {
+                listEl.innerHTML = `<div style="font-size:11px; color:var(--text-dim); text-align:center; padding:6px 0;">Записей за сегодня пока нет</div>`;
+                return;
+            }
+
+            listEl.innerHTML = meals.map((m, idx) => `
+                <div class="history-item">
+                    <div style="min-width:0; flex:1;">
+                        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                            ${renderFoodBadges(getMealBadges(m))}
+                            <span class="hist-title">${m.name}</span>
+                        </div>
+                        <div class="hist-sub">${m.time || ''} • Б ${m.prot}г / Ж ${m.fat}г / У ${m.carb}г</div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <div class="hist-delta" style="color:var(--teal);">${m.kcal} ккал</div>
+                        <button type="button" class="close-btn" style="width:24px; height:24px; font-size:12px;" onclick="window.app.deleteNormalMeal(${idx})" title="Удалить">✕</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderChart() {
+            const box = document.getElementById('chart-box');
+            if (!box) return;
+            const W = 320, H = 126, padL = 28, padR = 10, padT = 14, padB = 22;
+            const innerW = W - padL - padR;
+            const innerH = H - padT - padB;
+
+            if (chartMode === 'stats') {
+                const pts = state.statSnapshots.length ? state.statSnapshots.slice(-14) : [{ date: getTodayYMD(), strength: 0, cardio: 0, focus: 0 }];
+                const maxVal = Math.max(100, ...pts.flatMap(p => [p.strength || 0, p.cardio || 0, p.focus || 0]));
+                const toX = (i) => pts.length === 1 ? padL + innerW / 2 : padL + (i / (pts.length - 1)) * innerW;
+                const toY = (v) => padT + innerH - (Math.max(0, v) / maxVal) * innerH;
+
+                const makeLine = (key, color) => {
+                    const coords = pts.map((p, i) => `${toX(i).toFixed(1)},${toY(p[key] || 0).toFixed(1)}`).join(' ');
+                    const last = pts[pts.length - 1];
+                    return `
+                        ${pts.length > 1 ? `<polyline fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${coords}" />` : ''}
+                        <circle cx="${toX(pts.length - 1).toFixed(1)}" cy="${toY(last[key] || 0).toFixed(1)}" r="3" fill="${color}" />
+                    `;
+                };
+
+                const firstDate = pts[0].date.slice(5);
+                const lastDate = pts[pts.length - 1].date.slice(5);
+                box.innerHTML = `
+                    <svg width="100%" height="100%" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+                        <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" />
+                        <line x1="${padL}" y1="${padT + innerH / 2}" x2="${W - padR}" y2="${padT + innerH / 2}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" />
+                        <line x1="${padL}" y1="${padT + innerH}" x2="${W - padR}" y2="${padT + innerH}" stroke="rgba(255,255,255,0.12)" />
+                        <text x="2" y="${padT + 4}" fill="#686878" font-size="9">${Math.round(maxVal)}</text>
+                        <text x="2" y="${padT + innerH}" fill="#686878" font-size="9">0</text>
+                        <text x="${padL}" y="${H - 5}" fill="#686878" font-size="9">${firstDate}</text>
+                        <text x="${W - padR}" y="${H - 5}" fill="#686878" font-size="9" text-anchor="end">${lastDate}</text>
+                        ${makeLine('strength', '#f472b6')}
+                        ${makeLine('cardio', '#2dd4bf')}
+                        ${makeLine('focus', '#a78bfa')}
+                    </svg>
+                `;
+            } else {
+                const pts = state.weightHistory.length ? state.weightHistory.slice(-14) : [{ date: getTodayYMD(), weight: state.body.weight }];
+                const weights = pts.map(p => p.weight);
+                const minW = Math.floor(Math.min(...weights) - 2);
+                const maxW = Math.ceil(Math.max(...weights) + 2);
+                const span = Math.max(1, maxW - minW);
+                const toX = (i) => pts.length === 1 ? padL + innerW / 2 : padL + (i / (pts.length - 1)) * innerW;
+                const toY = (v) => padT + innerH - ((v - minW) / span) * innerH;
+                const coords = pts.map((p, i) => `${toX(i).toFixed(1)},${toY(p.weight).toFixed(1)}`).join(' ');
+                const firstDate = pts[0].date.slice(5);
+                const lastDate = pts[pts.length - 1].date.slice(5);
+
+                box.innerHTML = `
+                    <svg width="100%" height="100%" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+                        <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" />
+                        <line x1="${padL}" y1="${padT + innerH}" x2="${W - padR}" y2="${padT + innerH}" stroke="rgba(255,255,255,0.12)" />
+                        <text x="2" y="${padT + 4}" fill="#686878" font-size="9">${maxW}</text>
+                        <text x="2" y="${padT + innerH}" fill="#686878" font-size="9">${minW}</text>
+                        <text x="${padL}" y="${H - 5}" fill="#686878" font-size="9">${firstDate}</text>
+                        <text x="${W - padR}" y="${H - 5}" fill="#686878" font-size="9" text-anchor="end">${lastDate}</text>
+                        ${pts.length > 1 ? `<polyline fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${coords}" />` : ''}
+                        ${pts.map((p, i) => `<circle cx="${toX(i).toFixed(1)}" cy="${toY(p.weight).toFixed(1)}" r="3" fill="#2dd4bf" />`).join('')}
+                    </svg>
+                `;
+            }
+        }
+
+        function calcStreak(today) {
+            let streak = 0;
+            let cursor = today;
+            const todayLog = state.dayLogs[today];
+            const hasToday = todayLog && (todayLog.strength || todayLog.cardio || todayLog.focus);
+            if (!hasToday) {
+                cursor = addDays(today, -1);
+            }
+            for (let i = 0; i < 365; i++) {
+                const l = state.dayLogs[cursor];
+                if (l && (l.strength || l.cardio || l.focus)) {
+                    streak++;
+                    cursor = addDays(cursor, -1);
+                } else {
+                    break;
+                }
+            }
+            return streak;
+        }
+
+        function resolveHistoryImpacts(h) {
+            if (Array.isArray(h.impacts)) return h.impacts;
+            // Fallback for older saved history entries
+            const impacts = [];
+            const txt = String(h.deltaText || '');
+            const isNeg = txt.includes('-') || h.cat === 'decay';
+            const dir = isNeg ? 'down' : 'up';
+            if (h.cat === 'clean') return [{ key: 'clean', dir: 'up' }];
+            if (/Strength|Health|Сила|Здоров/i.test(txt) || h.cat === 'minox') impacts.push({ key: 'strength', dir });
+            if (/Cardio|Кардио|Выносл/i.test(txt)) impacts.push({ key: 'cardio', dir });
+            if (/Focus|Фокус|Концентр/i.test(txt)) impacts.push({ key: 'focus', dir });
+            return impacts;
+        }
+
+        function renderHistoryImpacts(h) {
+            const impacts = resolveHistoryImpacts(h);
+            if (!impacts.length) return '';
+
+            const upArrow = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>`;
+            const downArrow = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline><polyline points="16 17 22 17 22 11"></polyline></svg>`;
+
+            const tags = impacts.map(imp => {
+                if (imp.key === 'clean') {
+                    return `<span class="hist-impact-tag up">${upArrow}<span>Чистый день</span></span>`;
+                }
+                const meta = HUD_BAR_META.find(x => x.key === imp.key);
+                if (!meta) return '';
+                const isUp = imp.dir !== 'down';
+                return `
+                    <span class="hist-impact-tag ${isUp ? 'up' : 'down'}">
+                        ${isUp ? upArrow : downArrow}
+                        <span class="gta-bar-icon" style="width:15px; height:15px; border-color:${meta.color};">${meta.icon}</span>
+                        <span>${meta.label}</span>
+                    </span>
+                `;
+            }).join('');
+
+            return `<div class="hist-impacts">${tags}</div>`;
+        }
+
+        function renderAnalytics() {
+            const today = getTodayYMD();
+
+            // 1. KPIs
+            document.getElementById('kpi-streak').textContent = `${calcStreak(today)} дн.`;
+            document.getElementById('kpi-clean').textContent = String(state.cleanDays.length);
+            document.getElementById('kpi-minox').textContent = String(state.minoxidilDates.length);
+            document.getElementById('kpi-junk7').textContent = `${getRolling7dJunk(today).kcal} ккал`;
+
+            // 2. 28-Day Calendar
+            const calEl = document.getElementById('cal-grid');
+            if (calEl) {
+                let calHtml = '';
+                for (let i = 27; i >= 0; i--) {
+                    const d = addDays(today, -i);
+                    const dayNum = parseInt(d.slice(8), 10);
+                    const l = state.dayLogs[d];
+                    const dots = [];
+                    if (l) {
+                        if (l.strength) dots.push('#f472b6');
+                        if (l.cardio) dots.push('#2dd4bf');
+                        if (l.focus) dots.push('#a78bfa');
+                        if (l.junkCount > 0) dots.push('#ef4444');
+                    }
+                    calHtml += `
+                        <div class="cal-cell ${d === today ? 'today' : ''}" title="${d}">
+                            <span>${dayNum}</span>
+                            <div class="cal-dots">
+                                ${dots.map(c => `<span class="cal-dot" style="background:${c};"></span>`).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+                calEl.innerHTML = calHtml;
+            }
+
+            // 3. Chart
+            renderChart();
+
+            // 4. Junk Breakdown
+            const barsEl = document.getElementById('junk-bars');
+            if (barsEl) {
+                const catMap = {};
+                for (let i = 0; i < junkRange; i++) {
+                    const d = addDays(today, -i);
+                    const l = state.dayLogs[d];
+                    if (l && Array.isArray(l.junkItems)) {
+                        l.junkItems.forEach(item => {
+                            const cat = item.cat || 'Другое';
+                            catMap[cat] = (catMap[cat] || 0) + (item.kcal || 0);
+                        });
+                    }
+                }
+                const entries = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+                if (!entries.length) {
+                    barsEl.innerHTML = `<div style="font-size:11.5px; color:var(--text-dim); text-align:center; padding:8px 0;">Нет записей за последние ${junkRange} дн.</div>`;
+                } else {
+                    const maxKcal = entries[0][1] || 1;
+                    barsEl.innerHTML = entries.map(([cat, kcal]) => `
+                        <div class="buffer-row">
+                            <div class="buffer-head">
+                                <span style="color:#e4e4ec;">${cat}</span>
+                                <span style="color:var(--red); font-weight:700;">${kcal} ккал</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:${Math.max(6, (kcal / maxKcal) * 100)}%; background:var(--red);"></div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            // 5. History
+            const histEl = document.getElementById('history-list');
+            if (histEl) {
+                const filtered = state.history.filter(h => {
+                    if (histFilter === 'all') return true;
+                    if (histFilter === 'workout') return h.cat === 'workout' || h.cat === 'minox';
+                    if (histFilter === 'junk') return h.cat === 'junk' || h.cat === 'clean';
+                    return true;
+                });
+
+                if (!filtered.length) {
+                    histEl.innerHTML = `<div style="font-size:11.5px; color:var(--text-dim); text-align:center; padding:12px 0;">История пуста</div>`;
+                } else {
+                    histEl.innerHTML = filtered.slice(0, 50).map(h => `
+                        <div class="history-item">
+                            <div style="min-width:0; flex:1;">
+                                <div class="hist-title">${h.title}</div>
+                                <div class="hist-sub">${h.date} ${h.time || ''}${h.detail ? ` • ${h.detail}` : ''}</div>
+                            </div>
+                            ${renderHistoryImpacts(h)}
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function renderStaticJunkGrid() {
+            document.getElementById('junk-grid').innerHTML = JUNK_ITEMS.map((j, i) => `
+                <button type="button" class="junk-item-btn" onclick="window.app.openJunkSheet(${i})">
+                    <span class="junk-emoji">${j.icon}</span>
+                    <div class="junk-text">
+                        <div class="junk-name">${j.name}</div>
+                        <div class="junk-sub">${j.isCustom ? 'Ввод вручную' : `${j.kcal100} ккал/100${j.unit}`}</div>
+                    </div>
+                </button>
+            `).join('');
+
+            const healthyEl = document.getElementById('healthy-grid');
+            if (healthyEl) {
+                healthyEl.innerHTML = HEALTHY_PRESETS.map((p, i) => `
+                    <button type="button" class="healthy-btn" onclick="window.app.addHealthyPreset(${i})">
+                        <div class="healthy-top">
+                            ${renderFoodBadges(p.badges)}
+                            <span style="font-size:10px; font-weight:700; color:var(--teal);">${p.kcal} ккал</span>
+                        </div>
+                        <div>
+                            <div class="healthy-name">${p.name}</div>
+                            <div class="healthy-sub">Б ${p.prot}г • Ж ${p.fat}г • У ${p.carb}г</div>
+                        </div>
+                    </button>
+                `).join('');
+            }
+        }
+
+        /* ======================================================================
+           SHEETS (LOG WORKOUT, RULES & SIMULATOR, EDIT NAME)
+           ====================================================================== */
+        function openBottomSheet() {
+            document.getElementById('sheet-backdrop').classList.add('open');
+            document.getElementById('bottom-sheet').classList.add('open');
+        }
+
+        function closeBottomSheet() {
+            document.getElementById('sheet-backdrop').classList.remove('open');
+            document.getElementById('bottom-sheet').classList.remove('open');
+        }
+
+        function openLogSheet(key) {
+            activeCardKey = key;
+            renderAll();
+            const log = ensureDayLog(getTodayYMD());
+            const lvl = state.stats[key].level;
+            const used = Math.min(DAILY_CAP, log.dailyGain[key] || 0);
+            const capDone = used >= DAILY_CAP - 0.005;
+
+            const capHtml = `
+                <div class="inset-box" style="margin-bottom:14px;">
+                    <div class="buffer-head">
+                        <span style="color:var(--text-muted);">Дневной прогресс (Уровень ${lvl}/4)</span>
+                        <span style="font-weight:700; color:${capDone ? 'var(--green)' : '#fff'};">${capDone ? 'Выполнено ✓' : 'Открыто'}</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, (used / DAILY_CAP) * 100)}%; background:${STAT_CFG[key].color};"></div></div>
+                    ${capDone ? `<div style="font-size:11px; color:var(--text-muted); line-height:1.35;">${CAP_REACHED_MSG}</div>` : ''}
+                </div>
+            `;
+
+            const box = document.getElementById('sheet-content');
+            if (key === 'strength') {
+                const norm = LEVEL_NORMS.strength.pushups[lvl];
+                const q = Math.round(norm / 4), h = Math.round(norm / 2);
+                box.innerHTML = `
+                    <div class="sheet-header">
+                        <div>
+                            <div class="sheet-title">Силовая тренировка</div>
+                            <div class="sheet-sub">Отжимания сегодня: ${log.pushups} / ${norm} (Ур. ${lvl})</div>
+                        </div>
+                        <button class="close-btn" onclick="window.app.closeBottomSheet()">✕</button>
+                    </div>
+                    ${capHtml}
+                    <div class="action-grid-3">
+                        <button class="choice-btn" onclick="window.app.logPushups(${q})"><div style="font-weight:700;">+${q}</div><div style="font-size:10.5px; color:var(--pink);">¼ нормы</div></button>
+                        <button class="choice-btn" onclick="window.app.logPushups(${h})"><div style="font-weight:700;">+${h}</div><div style="font-size:10.5px; color:var(--pink);">½ нормы</div></button>
+                        <button class="choice-btn highlight-pink" onclick="window.app.logPushups(${norm})"><div style="font-weight:700;">+${norm}</div><div style="font-size:10.5px; color:var(--pink);">Норма дня</div></button>
+                    </div>
+                    <div style="display:flex; gap:8px; margin-bottom:12px;">
+                        <input id="inp-pushups" type="number" min="1" value="30" class="input-dark">
+                        <button class="btn-white" style="padding:0 16px; border-radius:11px; font-weight:700; font-size:12px;" onclick="window.app.logPushups(document.getElementById('inp-pushups').value)">Засчитать</button>
+                    </div>
+                    <button class="choice-btn" style="width:100%; display:flex; justify-content:space-between; align-items:center; padding:12px 14px;" onclick="window.app.logStrengthWorkout()">
+                        <div style="text-align:left;"><div style="font-weight:600; font-size:13px;">Силовая тренировка</div><div style="font-size:11px; color:var(--text-muted);">Зал / Воркаут</div></div>
+                        <div style="text-align:right; font-size:11px; font-weight:700;"><div style="color:var(--pink);">Сила • Норма</div><div style="color:var(--teal);">+ Бонус Кардио</div></div>
+                    </button>
+                `;
+            } else if (key === 'cardio') {
+                const t = subType.cardio;
+                const norm = LEVEL_NORMS.cardio[t][lvl];
+                const unit = { run: 'км', swim: 'м', cardio: 'мин' }[t];
+                const half = t === 'run' ? Number((norm / 2).toFixed(1)) : Math.round(norm / 2);
+                box.innerHTML = `
+                    <div class="sheet-header">
+                        <div>
+                            <div class="sheet-title">Кардиотренировка</div>
+                            <div class="sheet-sub">Норма Уровень ${lvl}/4: ${norm} ${unit}</div>
+                        </div>
+                        <button class="close-btn" onclick="window.app.closeBottomSheet()">✕</button>
+                    </div>
+                    ${capHtml}
+                    <div class="action-grid-3">
+                        <button class="choice-btn ${t==='run'?'highlight-teal':''}" onclick="window.app.setSubType('cardio','run')">Бег</button>
+                        <button class="choice-btn ${t==='swim'?'highlight-teal':''}" onclick="window.app.setSubType('cardio','swim')">Плавание</button>
+                        <button class="choice-btn ${t==='cardio'?'highlight-teal':''}" onclick="window.app.setSubType('cardio','cardio')">Кардио</button>
+                    </div>
+                    <div class="action-grid-2">
+                        <button class="choice-btn" onclick="window.app.logCardio(${half})"><div style="font-weight:700;">${half} ${unit}</div><div style="font-size:10.5px; color:var(--teal);">½ нормы</div></button>
+                        <button class="choice-btn highlight-teal" onclick="window.app.logCardio(${norm})"><div style="font-weight:700;">${norm} ${unit}</div><div style="font-size:10.5px; color:var(--teal);">Норма дня</div></button>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <input id="inp-cardio" type="number" step="0.5" value="${half}" class="input-dark">
+                        <button class="btn-white" style="padding:0 16px; border-radius:11px; font-weight:700; font-size:12px;" onclick="window.app.logCardio(document.getElementById('inp-cardio').value)">Засчитать</button>
+                    </div>
+                `;
+            } else {
+                const t = subType.focus;
+                const norm = LEVEL_NORMS.focus[t][lvl];
+                const half = Math.round(norm / 2);
+                box.innerHTML = `
+                    <div class="sheet-header">
+                        <div>
+                            <div class="sheet-title">Концентрация</div>
+                            <div class="sheet-sub">Норма Уровень ${lvl}/4: ${norm} мин</div>
+                        </div>
+                        <button class="close-btn" onclick="window.app.closeBottomSheet()">✕</button>
+                    </div>
+                    ${capHtml}
+                    <div class="action-grid-2">
+                        <button class="choice-btn ${t==='study'?'highlight-purple':''}" onclick="window.app.setSubType('focus','study')">Чтение / Учёба</button>
+                        <button class="choice-btn ${t==='meditation'?'highlight-purple':''}" onclick="window.app.setSubType('focus','meditation')">Медитация</button>
+                    </div>
+                    <div class="action-grid-2">
+                        <button class="choice-btn" onclick="window.app.logFocus(${half})"><div style="font-weight:700;">${half} мин</div><div style="font-size:10.5px; color:var(--purple);">½ нормы</div></button>
+                        <button class="choice-btn highlight-purple" onclick="window.app.logFocus(${norm})"><div style="font-weight:700;">${norm} мин</div><div style="font-size:10.5px; color:var(--purple);">Норма дня</div></button>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <input id="inp-focus" type="number" min="1" value="${half}" class="input-dark">
+                        <button class="btn-white" style="padding:0 16px; border-radius:11px; font-weight:700; font-size:12px;" onclick="window.app.logFocus(document.getElementById('inp-focus').value)">Засчитать</button>
+                    </div>
+                `;
+            }
+            openBottomSheet();
+        }
+
+        function openRulesSheet() {
+            const heartInline = `<span class="inline-gta-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="#f4a4c0"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>`;
+            const boltInline = `<span class="inline-gta-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="#5eead4"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>`;
+            const appInline = `<span class="inline-gta-icon">${getFitnessAppIconSvg(20)}</span>`;
+
+            document.getElementById('sheet-content').innerHTML = `
+                <div class="sheet-header">
+                    <div class="sheet-title">Справка, Нормы и Симулятор</div>
+                    <button class="close-btn" onclick="window.app.closeBottomSheet()">✕</button>
+                </div>
+
+                <!-- GTA VI In-Game Reference Tips -->
+                <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+                    <div class="gta-tip-box">
+                        Силовые тренировки и кардио влияют на ваше здоровье ${heartInline} и выносливость ${boltInline}. Отслеживайте прогресс в приложении <b>Fitness</b> ${appInline}
+                    </div>
+                    <div class="gta-tip-box">
+                        Регулярные тренировки помогут улучшить ваше телосложение и характеристики.
+                    </div>
+                </div>
+
+                <!-- Test In-Game GTA 6 Notifications -->
+                <div class="inset-box" style="margin-bottom:10px;">
+                    <div style="font-size:12px; font-weight:700; color:#fff;">Уведомления в стиле GTA VI (тест)</div>
+                    <div style="display:flex; flex-direction:column; gap:6px; margin-top:4px;">
+                        <button class="choice-btn" style="padding:8px 10px; font-size:11.5px; text-align:left;" onclick="window.app.testNotice('window')">⏳ Окно тренировки закрывается...</button>
+                        <button class="choice-btn" style="padding:8px 10px; font-size:11.5px; text-align:left;" onclick="window.app.testNotice('focus')">👁️ Без обучения вы теряете концентрацию</button>
+                        <button class="choice-btn" style="padding:8px 10px; font-size:11.5px; text-align:left;" onclick="window.app.testNotice('deficit')">📉 Дефицит калорий — Вы сбросите вес</button>
+                    </div>
+                </div>
+
+                <div class="inset-box" style="margin-bottom:10px; font-size:11.5px; color:var(--text-muted); gap:5px;">
+                    <div style="color:#fff; font-weight:700;">Уровни (переход на 100%, кап +3.33%/день)</div>
+                    <div><b style="color:var(--pink);">Отжимания:</b> L1: 100 • L2: 150 • L3: 200 • L4: 250</div>
+                    <div><b style="color:var(--pink);">Силовая:</b> +3.33% Сила (+1% Кардио)</div>
+                    <div><b style="color:var(--teal);">Бег (км):</b> L1: 3 • L2: 5 • L3: 7 • L4: 10</div>
+                    <div><b style="color:var(--teal);">Плавание (м):</b> L1: 500 • L2: 1000 • L3: 1500 • L4: 2000</div>
+                    <div><b style="color:var(--teal);">Кардио (мин):</b> L1: 25 • L2: 40 • L3: 55 • L4: 75</div>
+                    <div><b style="color:var(--purple);">Учёба (мин):</b> L1: 45 • L2: 60 • L3: 90 • L4: 120</div>
+                    <div><b style="color:var(--purple);">Медитация (мин):</b> L1: 15 • L2: 20 • L3: 30 • L4: 45</div>
+                </div>
+                <div class="inset-box" style="margin-bottom:10px; font-size:11.5px; color:var(--text-muted); gap:4px;">
+                    <div style="color:#fff; font-weight:700;">Штрафы и Бонусы</div>
+                    <div>• 3 дня пропуска по навыку: <b style="color:var(--red);">-10%</b></div>
+                    <div>• Миноксидил (1/день): <b style="color:var(--pink);">+1% Health</b></div>
+                    <div>• Рилсы &gt;20 мин/день: <b style="color:var(--red);">-1% Концентрации (дебафф)</b></div>
+                    <div>• Джанк &lt;600 ккал/день: <b style="color:var(--green);">без штрафа</b></div>
+                    <div>• Джанк 600–1199 ккал: <b style="color:var(--amber);">-1.5% Сила</b></div>
+                    <div>• Джанк 1200+ ккал: <b style="color:var(--red);">-4% Сила, -1% Кардио</b></div>
+                    <div>• Неделя &gt;2000 ккал (+700 шаг): <b style="color:var(--red);">-3% Сила</b></div>
+                    <div>• Алкоголь &gt;25г спирта/день: <b style="color:var(--red);">-2% Сила, -2% Фокус</b></div>
+                </div>
+                <div class="inset-box" style="margin-bottom:12px;">
+                    <div class="row-between">
+                        <span style="font-size:12px; font-weight:700; color:#fff;">Симулятор дней</span>
+                        <span class="badge badge-green">${getTodayYMD()}</span>
+                    </div>
+                    <div class="action-grid-3" style="margin-bottom:0; margin-top:6px;">
+                        <button class="choice-btn" style="padding:8px; font-size:11.5px;" onclick="window.app.advanceSim(1)">+1 день</button>
+                        <button class="choice-btn" style="padding:8px; font-size:11.5px; color:var(--red);" onclick="window.app.advanceSim(3)">+3 дня</button>
+                        <button class="choice-btn" style="padding:8px; font-size:11.5px;" onclick="window.app.resetSim()">Сброс даты</button>
+                    </div>
+                </div>
+                <button class="btn-full btn-ghost" style="color:var(--red); border-color:rgba(239,68,68,0.3);" onclick="window.app.openResetSheet()">Сбросить весь прогресс</button>
+            `;
+            openBottomSheet();
+        }
+
+        function openNameSheet() {
+            document.getElementById('sheet-content').innerHTML = `
+                <div class="sheet-header">
+                    <div class="sheet-title">Имя профиля</div>
+                    <button class="close-btn" onclick="window.app.closeBottomSheet()">✕</button>
+                </div>
+                <input id="inp-username" type="text" value="${state.userName}" class="input-dark" style="margin-bottom:12px;">
+                <button class="btn-full btn-white" onclick="window.app.saveUserName()">Сохранить</button>
+            `;
+            openBottomSheet();
+        }
+
+        function openResetSheet() {
+            document.getElementById('sheet-content').innerHTML = `
+                <div class="sheet-header">
+                    <div class="sheet-title" style="color:var(--red);">Сбросить прогресс?</div>
+                    <button class="close-btn" onclick="window.app.closeBottomSheet()">✕</button>
+                </div>
+                <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">Все уровни, история и статистика будут обнулены.</p>
+                <div class="action-grid-2" style="margin-bottom:0;">
+                    <button class="btn-full btn-ghost" onclick="window.app.closeBottomSheet()">Отмена</button>
+                    <button class="btn-full btn-red" onclick="window.app.confirmReset()">Сбросить</button>
+                </div>
+            `;
+            openBottomSheet();
+        }
+
+        /* ======================================================================
+           PUBLIC API
+           ====================================================================== */
+        window.app = {
+            switchTab(tab) {
+                activeTab = tab;
+                ['fitness', 'body', 'analytics'].forEach(t => {
+                    document.getElementById(`view-${t}`).classList.toggle('active', t === tab);
+                    document.getElementById(`nav-${t}`).classList.toggle('active', t === tab);
+                });
+                renderAll();
+            },
+            toggleSound() {
+                state.soundEnabled = !state.soundEnabled;
+                scheduleSave();
+                renderAll();
+                showToast(state.soundEnabled ? 'Звук включён' : 'Звук выключен');
+            },
+            openLogSheet,
+            openRulesSheet,
+            openNameSheet,
+            openResetSheet,
+            closeBottomSheet,
+            saveUserName() {
+                const v = document.getElementById('inp-username').value.trim();
+                if (v) state.userName = v;
+                scheduleSave();
+                renderAll();
+                closeBottomSheet();
+            },
+            setSubType(k, t) {
+                subType[k] = t;
+                openLogSheet(k);
+            },
+            logPushups,
+            logStrengthWorkout,
+            logCardio,
+            logFocus,
+            logMinoxidil,
+            markCleanDay,
+            logReels,
+            openJunkSheet,
+            syncJunkAmount,
+            setCustomJunk(field, val) {
+                if (!junkDraft) return;
+                if (field === 'kcal100') {
+                    junkDraft.kcal100 = Math.max(1, parseInt(val, 10) || 1);
+                    updateJunkCalcDisplay();
+                } else if (field === 'customName') {
+                    junkDraft.customName = val;
+                } else {
+                    junkDraft[field] = val;
+                    renderJunkSheet();
+                }
+            },
+            confirmJunk,
+            updateBodyDraft,
+            saveBodyParams,
+            toggleDiary() {
+                diaryOpen = !diaryOpen;
+                document.getElementById('diary-body').classList.toggle('open', diaryOpen);
+                document.getElementById('diary-arrow').textContent = diaryOpen ? '▴' : '▾';
+            },
+            addNormalMeal,
+            addHealthyPreset,
+            deleteNormalMeal(idx) {
+                const log = ensureDayLog(getTodayYMD());
+                if (Array.isArray(log.meals) && idx >= 0 && idx < log.meals.length) {
+                    log.meals.splice(idx, 1);
+                    recomputeDayBuffs(log);
+                    scheduleSave();
+                    renderAll();
+                    showToast('Запись удалена');
+                }
+            },
+            testNotice(kind) {
+                closeBottomSheet();
+                if (kind === 'window') {
+                    showAppNotice('Окно тренировки закрывается...', 'Успейте потренироваться до потери прогресса', { sound: 'decay' });
+                } else if (kind === 'focus') {
+                    showAppNotice('Потеря концентрации', 'Без обучения вы теряете концентрацию', { sound: 'decay' });
+                } else {
+                    const bal = getCalorieBalanceInfo(state.body.goal);
+                    showAppNotice(bal.title, bal.sub, { sound: 'up' });
+                }
+            },
+            toggleWidgetMode(open) {
+                const el = document.getElementById('widget-screen');
+                if (!el) return;
+                const shouldOpen = typeof open === 'boolean' ? open : !el.classList.contains('open');
+                el.classList.toggle('open', shouldOpen);
+                if (shouldOpen) renderAll();
+            },
+            setChartMode(m) {
+                chartMode = m;
+                document.getElementById('chart-btn-stats').classList.toggle('active', m === 'stats');
+                document.getElementById('chart-btn-weight').classList.toggle('active', m === 'weight');
+                renderChart();
+            },
+            setJunkRange(r) {
+                junkRange = r;
+                document.getElementById('jr-7').classList.toggle('active', r === 7);
+                document.getElementById('jr-30').classList.toggle('active', r === 30);
+                renderAnalytics();
+            },
+            setHistoryFilter(f) {
+                histFilter = f;
+                ['all', 'workout', 'junk'].forEach(x => document.getElementById(`hf-${x}`).classList.toggle('active', x === f));
+                renderAnalytics();
+            },
+            advanceSim(days) {
+                state.simDayOffset = (state.simDayOffset || 0) + days;
+                syncDecay(true);
+                checkInGameReminders();
+                scheduleSave();
+                renderAll();
+                openRulesSheet();
+            },
+            resetSim() {
+                state.simDayOffset = 0;
+                scheduleSave();
+                renderAll();
+                openRulesSheet();
+            },
+            confirmReset() {
+                state = createDefaultState();
+                scheduleSave();
+                renderAll();
+                closeBottomSheet();
+                showToast('Прогресс сброшен');
+            },
+            exportJson() {
+                const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `gta6_fitness_${getTodayYMD()}.json`;
+                a.click();
+                showToast('JSON экспортирован');
+            },
+            importJson(ev) {
+                const file = ev.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    try {
+                        mergeState(JSON.parse(reader.result));
+                        scheduleSave();
+                        renderAll();
+                        showToast('Данные успешно импортированы');
+                    } catch (e) {
+                        showToast('Ошибка чтения JSON');
+                    }
+                };
+                reader.readAsText(file);
+            }
+        };
+
+        // Boot
+        try {
+            const cached = localStorage.getItem('gta6_fitness_state_v2');
+            if (cached) mergeState(JSON.parse(cached));
+        } catch (e) {}
+        document.getElementById('header-app-icon').innerHTML = getFitnessAppIconSvg(36);
+        const wIcon = document.getElementById('widget-app-icon');
+        if (wIcon) wIcon.innerHTML = getFitnessAppIconSvg(34);
+        renderStaticJunkGrid();
+        syncDecay(false);
+        renderAll();
+        initCloud();
+
+        // Safe Service Worker registration for GitHub Pages / iPhone PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                try {
+                    navigator.serviceWorker.register('./sw.js').catch(() => {});
+                } catch (e) {}
+            });
+        }
+
+        if (new URLSearchParams(window.location.search).get('widget') === '1') {
+            window.app.toggleWidgetMode(true);
+        }
+        // Smoothly shrink Workout Window bar every minute as deadline approaches
+        setInterval(() => {
+            const today = getTodayYMD();
+            const log = ensureDayLog(today);
+            renderWorkoutInset('strength', today, log);
+            renderWorkoutInset('cardio', today, log);
+            renderWorkoutInset('focus', today, log);
+        }, 60000);
+        setTimeout(() => checkInGameReminders(), 900);
+    </script>
+</body>
+</html>
