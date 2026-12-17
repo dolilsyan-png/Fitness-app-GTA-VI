@@ -1585,10 +1585,11 @@
             }
 
             .phone-shell {
+                position: fixed;
+                inset: 0;
                 width: 100%;
-                max-width: 100%;
-                height: 100dvh;
-                min-height: 100dvh;
+                height: 100%;
+                max-width: none;
                 max-height: none;
                 border-radius: 0;
                 border: none;
@@ -1597,13 +1598,14 @@
             }
 
             .phone-header {
-                padding-top: calc(max(env(safe-area-inset-top, 0px), var(--safe-top-fallback, 0px)) + 14px) !important;
+                padding-top: calc(max(env(safe-area-inset-top, 0px), var(--safe-top-fallback, 0px)) + 4px) !important;
+                padding-bottom: 10px !important;
                 padding-left: calc(env(safe-area-inset-left, 0px) + 18px) !important;
                 padding-right: calc(env(safe-area-inset-right, 0px) + 18px) !important;
             }
 
             .phone-nav {
-                padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+                padding: 6px 10px max(8px, calc(env(safe-area-inset-bottom, 0px) - 12px)) !important;
             }
 
             .bottom-sheet {
@@ -4155,11 +4157,15 @@
             const isIosStandalone = window.navigator.standalone === true;
             const isNotchedIphone = window.screen && Math.max(window.screen.height, window.screen.width) >= 812;
             if (!isIosStandalone || !isNotchedIphone) return;
-            const header = document.querySelector('.phone-header');
-            if (!header) return;
-            const padTop = parseFloat(window.getComputedStyle(header).paddingTop) || 0;
-            if (padTop < 40) {
-                document.documentElement.style.setProperty('--safe-top-fallback', '54px');
+            const probe = document.createElement('div');
+            probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;padding-top:env(safe-area-inset-top, 0px);visibility:hidden;pointer-events:none;';
+            document.body.appendChild(probe);
+            const insetTop = parseFloat(window.getComputedStyle(probe).paddingTop) || 0;
+            probe.remove();
+            if (insetTop === 0) {
+                document.documentElement.style.setProperty('--safe-top-fallback', '47px');
+            } else {
+                document.documentElement.style.setProperty('--safe-top-fallback', '0px');
             }
         }
         window.addEventListener('DOMContentLoaded', applyIosSafeAreaFallback);
