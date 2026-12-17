@@ -4,13 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Fitness">
     <meta name="theme-color" content="#0a0b0e">
+    <title>Fitness</title>
     <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="icon" type="image/png" href="icon-192.png">
-    <title>GTA 6 Fitness & HUD</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -112,47 +114,6 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-        }
-
-        @media (max-width: 520px), (display-mode: standalone) {
-            body {
-                background: var(--bg-phone);
-                align-items: stretch;
-                justify-content: stretch;
-            }
-
-            .phone-shell {
-                width: 100%;
-                max-width: 100%;
-                height: 100vh;
-                height: 100dvh;
-                min-height: 100dvh;
-                max-height: none;
-                border-radius: 0;
-                border: none;
-                box-shadow: none;
-                overflow-x: hidden;
-            }
-
-            .phone-header {
-                padding-top: calc(14px + env(safe-area-inset-top));
-            }
-
-            .phone-nav {
-                padding-bottom: calc(12px + env(safe-area-inset-bottom));
-            }
-
-            .bottom-sheet {
-                padding-bottom: calc(24px + env(safe-area-inset-bottom));
-            }
-
-            .hud-tl {
-                top: calc(14px + env(safe-area-inset-top));
-            }
-
-            .hud-br-wrap {
-                bottom: calc(20px + env(safe-area-inset-bottom));
-            }
         }
 
         /* Header */
@@ -1611,6 +1572,57 @@
             font-size: 11px;
             color: var(--text-muted);
             margin-top: 2px;
+        }
+
+        /* ======================================================================
+           MOBILE & STANDALONE PWA SAFE-AREA OVERRIDES (iPhone & Android)
+           ====================================================================== */
+        @media (max-width: 520px), (display-mode: standalone) {
+            body {
+                background: var(--bg-phone);
+                align-items: stretch;
+                justify-content: stretch;
+            }
+
+            .phone-shell {
+                width: 100%;
+                max-width: 100%;
+                height: 100dvh;
+                min-height: 100dvh;
+                max-height: none;
+                border-radius: 0;
+                border: none;
+                box-shadow: none;
+                overflow-x: hidden;
+            }
+
+            .phone-header {
+                padding-top: calc(max(env(safe-area-inset-top, 0px), var(--safe-top-fallback, 0px)) + 14px) !important;
+                padding-left: calc(env(safe-area-inset-left, 0px) + 18px) !important;
+                padding-right: calc(env(safe-area-inset-right, 0px) + 18px) !important;
+            }
+
+            .phone-nav {
+                padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+            }
+
+            .bottom-sheet {
+                padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 22px) !important;
+            }
+
+            .hud-tl {
+                top: calc(max(env(safe-area-inset-top, 0px), var(--safe-top-fallback, 0px)) + 14px) !important;
+                left: calc(env(safe-area-inset-left, 0px) + 14px) !important;
+            }
+
+            .hud-br-wrap {
+                bottom: calc(env(safe-area-inset-bottom, 0px) + 84px) !important;
+            }
+
+            #widget-screen {
+                padding-top: calc(max(env(safe-area-inset-top, 0px), var(--safe-top-fallback, 0px)) + 18px) !important;
+                padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 18px) !important;
+            }
         }
     </style>
 </head>
@@ -4137,6 +4149,22 @@
                 } catch (e) {}
             });
         }
+
+        // Automatic iOS standalone Dynamic Island / Notch safe-area fallback
+        function applyIosSafeAreaFallback() {
+            const isIosStandalone = window.navigator.standalone === true;
+            const isNotchedIphone = window.screen && Math.max(window.screen.height, window.screen.width) >= 812;
+            if (!isIosStandalone || !isNotchedIphone) return;
+            const header = document.querySelector('.phone-header');
+            if (!header) return;
+            const padTop = parseFloat(window.getComputedStyle(header).paddingTop) || 0;
+            if (padTop < 40) {
+                document.documentElement.style.setProperty('--safe-top-fallback', '54px');
+            }
+        }
+        window.addEventListener('DOMContentLoaded', applyIosSafeAreaFallback);
+        window.addEventListener('load', applyIosSafeAreaFallback);
+        applyIosSafeAreaFallback();
 
         if (new URLSearchParams(window.location.search).get('widget') === '1') {
             window.app.toggleWidgetMode(true);
